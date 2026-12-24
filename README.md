@@ -11,7 +11,8 @@
 
 <br/><br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-جرّب_المحاكي_التفاعلي-38BDF8?style=for-the-badge)](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-38BDF8?style=for-the-badge)](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)
+
 
 </div>
 
