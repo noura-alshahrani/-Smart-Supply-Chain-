@@ -11,8 +11,6 @@
 <br/><br/>
 
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-جرّب_المحاكي_التفاعلي-38BDF8?style=for-the-badge)](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)
-[![Origin](https://img.shields.io/badge/💡_2025-فكرة_مشروع_التخرج-0F172A?style=for-the-badge)](#)
-[![AI Upgrade](https://img.shields.io/badge/🤖_2026-تطوير_الوكلاء_والشاحنة_الذكية-0284C7?style=for-the-badge)](#)
 
 </div>
 
