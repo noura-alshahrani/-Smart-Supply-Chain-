@@ -6,7 +6,8 @@
 <br/>
 
 <!-- ضع صورة المشروع في نفس المجلد باسم IMG.JPG أو استبدل المسار باسم صورتك -->
-<img src="IMG.JPG" alt="واجهة منصة سلسلة الإمداد الذكية" width="100%" style="max-width: 900px; border-radius: 16px;" />
+<img src="IMG.JPG" alt="واجهة منصة سلسلة الإمداد الذكية" width="500" />
+
 
 <br/><br/>
 
