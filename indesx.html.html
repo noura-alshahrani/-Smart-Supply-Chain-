@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Supply Chain — منصة سلسلة الإمداد الذكية | نورة عايض الشهراني</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: IBM Plex Sans Arabic & Tajawal (Clean Modern Arabic Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+            display: ['"Tajawal"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06070A',
+            void: '#0B0D12',
+            glass: 'rgba(18, 20, 26, 0.72)',
+            silver: '#CBD5E1',
+            muted: '#94A3B8',
+            amberwarm: '#FDBA74',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #06070A;
+      --bg-void: #0B0D12;
+      --glass-surface: rgba(18, 20, 26, 0.72);
+      --glass-elevated: rgba(24, 27, 36, 0.82);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(255, 255, 255, 0.22);
+      --amber-glow: #FDBA74;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Soft Ambient Background Mesh */
+    .bg-ambient-mesh {
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(253, 186, 116, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 18% 78%, rgba(255, 255, 255, 0.05) 0%, transparent 46%);
+    }
+
+    /* Sleek Modern Frosted-Glass Bento Card */
+    .bento-card {
+      background: linear-gradient(165deg, rgba(24, 27, 35, 0.78) 0%, rgba(14, 16, 22, 0.72) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 18px 40px -15px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+      box-shadow:
+        0 24px 48px -14px rgba(0, 0, 0, 0.75),
+        0 0 28px -8px rgba(253, 186, 116, 0.12),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Highlighted Premium Bento Card */
+    .bento-card-accent {
+      background: linear-gradient(165deg, rgba(30, 33, 44, 0.86) 0%, rgba(15, 17, 24, 0.82) 100%);
+      border: 1px solid rgba(253, 186, 116, 0.26);
+      border-radius: 24px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 20px 44px -15px rgba(0, 0, 0, 0.7),
+        0 0 32px -12px rgba(253, 186, 116, 0.16),
+        inset 0 1px 0 0 rgba(253, 186, 116, 0.28);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-card-accent:hover {
+      border-color: rgba(253, 186, 116, 0.48);
+      transform: translateY(-2px);
+    }
+
+    /* Inner Nested Soft Pill / Sub-Card */
+    .bento-subcard {
+      background: rgba(10, 12, 17, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .bento-subcard:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(16, 19, 27, 0.78);
+    }
+
+    /* Wireframe Truck Animations */
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinWheel var(--wheel-speed, 3.6s) linear infinite;
+    }
+
+    @keyframes roadScroll {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -120; }
+    }
+    .road-dash {
+      animation: roadScroll var(--road-speed, 2.2s) linear infinite;
+    }
+
+    @keyframes lidarScan {
+      0%, 100% { opacity: 0.18; transform: translateX(0px); }
+      50% { opacity: 0.58; transform: translateX(16px); }
+    }
+    .lidar-beam {
+      animation: lidarScan 3.2s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.4; }
+    }
+    .pulse-dot {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Smooth Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sleek Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06070A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-50 antialiased selection:bg-amberwarm selection:text-slate-950">
+
+  <!-- Toast Notification Stack (Zero alert() usage) -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
+
+  <!-- =====================================================================
+       TOP MODERN GLASS NAVBAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+      
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-white/15 to-white/[0.03] border border-white/15 flex items-center justify-center shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-amberwarm pulse-dot"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-base sm:text-lg font-bold text-white tracking-tight">سلسلة الإمداد الذكية</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm border border-amberwarm/30">
+              الجيل الذكي بالوكلاء
+            </span>
+          </div>
+          <span class="block text-xs text-muted">Smart Supply Chain • نورة عايض الشهراني</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1 text-xs font-medium text-silver">
+        <a href="#evolution" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-all">قصة التطوير</a>
+        <a href="#problem-solution" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-all">المشكلة والحل</a>
+        <a href="#agents" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-all">الوكلاء الأربعة</a>
+        <a href="#simulator" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-all">المحاكي التفاعلي</a>
+        <a href="#research" class="px-4 py-1.5 rounded-full hover:text-white hover:bg-white/[0.06] transition-all">بيانات الدراسة</a>
+      </nav>
+
+      <!-- Action & Mobile Drawer Trigger -->
+      <div class="flex items-center gap-2.5">
+        <a href="#simulator" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 text-xs font-bold hover:bg-amberwarm transition-all shadow-lg shadow-white/5">
+          <span>جرّب المحاكي الذكي</span>
+          <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <button id="mobile-menu-btn" aria-label="القائمة الرئيسية" class="lg:hidden p-2.5 rounded-xl border border-white/15 bg-white/[0.04] text-white hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-void/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-4 space-y-1.5">
+      <a href="#evolution" class="block px-4 py-2.5 rounded-xl text-xs font-medium text-silver hover:text-white hover:bg-white/5">قصة التطوير</a>
+      <a href="#problem-solution" class="block px-4 py-2.5 rounded-xl text-xs font-medium text-silver hover:text-white hover:bg-white/5">المشكلة والحل</a>
+      <a href="#agents" class="block px-4 py-2.5 rounded-xl text-xs font-medium text-silver hover:text-white hover:bg-white/5">الوكلاء الأربعة</a>
+      <a href="#simulator" class="block px-4 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-white">جرّب المحاكي الذكي</a>
+      <a href="#research" class="block px-4 py-2.5 rounded-xl text-xs font-medium text-silver hover:text-white hover:bg-white/5">بيانات الدراسة</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION: NEURAL CONSTELLATION CANVAS + WIREFRAME TRUCK BENTO
+  ===================================================================== -->
+  <section id="top" class="relative bg-obsidian bg-ambient-mesh border-b border-white/[0.08] overflow-hidden">
+    <!-- Interactive HTML5 Neural Supply Mesh Canvas -->
+    <canvas id="neural-mesh-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Right Narrative Column (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Refined Pill Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/15 backdrop-blur-md text-xs text-silver">
+            <span class="w-2 h-2 rounded-full bg-amberwarm pulse-dot"></span>
+            <span>فكرة وتطوير <strong class="text-white">نورة عايض الشهراني</strong> • من جامعة بيشة إلى الجيل المدعوم بالوكلاء</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white leading-[1.24] tracking-tight">
+            منصة سلسلة الإمداد الذكية
+            <span class="block text-xl sm:text-2xl lg:text-[26px] font-semibold text-amberwarm mt-2">
+              ربط ذاتي فائق السرعة بين الموردين، المستفيدين، وشركات الشحن
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-silver leading-relaxed max-w-2xl">
+            "انطلقت فكرتي كمشروع تخرج في <strong class="text-white">جامعة بيشة (كلية الحاسبات وتقنية المعلومات)</strong>، ثم قمت بتطويرها وإعادة هندستها في عصر وكلاء الذكاء الاصطناعي لدمج 4 وكلاء مستقلين يتولون تحليل الاحتياج، التفاوض مع الموردين، وجدولة الشاحنات الذكية في ثوانٍ معدودة."
+          </p>
+
+          <!-- Sleek Bento Key Metrics Row -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
+            <div class="bento-card p-4 sm:p-5">
+              <span class="text-xs text-muted block">اختصار زمن التوريد</span>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1 block">94%</span>
+              <span class="text-[11px] text-amberwarm mt-0.5 block">بدلاً من أيام الانتظار</span>
+            </div>
+            <div class="bento-card p-4 sm:p-5">
+              <span class="text-xs text-muted block">وكلاء الذكاء الاصطناعي</span>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold text-amberwarm mt-1 block">4 وكلاء</span>
+              <span class="text-[11px] text-silver mt-0.5 block">تنسيق ذاتي متوازي</span>
+            </div>
+            <div class="bento-card p-4 sm:p-5">
+              <span class="text-xs text-muted block">تتبع الشاحنات الذكي</span>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1 block">لحظي</span>
+              <span class="text-[11px] text-silver mt-0.5 block">مرتبط بإنترنت الأشياء</span>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#simulator" class="px-6 py-3.5 rounded-full bg-white text-slate-950 font-bold text-xs sm:text-sm hover:bg-amberwarm transition-all inline-flex items-center gap-2 shadow-xl shadow-white/10">
+              <span>تشغيل غرفة عمليات الوكلاء</span>
+              <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#evolution" class="px-6 py-3.5 rounded-full border border-white/20 bg-white/[0.04] text-white font-semibold text-xs sm:text-sm hover:bg-white/10 hover:border-white/35 transition-all">
+              قصة الفكرة والتطوير الشخصي
+            </a>
+          </div>
+        </div>
+
+        <!-- Left Interactive Wireframe Semi-Truck & Logistics Bento Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bento-card-accent p-5 sm:p-6 space-y-4">
+            
+            <!-- Card Header -->
+            <div class="flex items-center justify-between gap-2 pb-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amberwarm/15 border border-amberwarm/30 flex items-center justify-center text-amberwarm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-white">الشاحنة الذكية والتتبع اللحظي</h2>
+                  <span class="text-[11px] text-muted">الناقل المعتمد: Saudi FastShip Ltd</span>
+                </div>
+              </div>
+              <span id="hero-truck-status-badge" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/10 text-white border border-white/15">
+                في مسار التوصيل
+              </span>
+            </div>
+
+            <!-- Interactive SVG Wireframe Semi-Truck Canvas Container -->
+            <div class="relative rounded-2xl bg-obsidian/90 border border-white/10 p-3.5 overflow-hidden">
+              <div class="flex items-center justify-between text-[11px] text-muted mb-2">
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amberwarm pulse-dot"></span> استشعار الطريق نشط</span>
+                <span id="hero-truck-speed-readout" class="text-white font-semibold">السرعة: 88 كم/س</span>
+                <span>الحرارة: 21.4°م</span>
+              </div>
+
+              <!-- Wireframe Semi-Truck SVG -->
+              <svg id="hero-wireframe-truck" viewBox="0 0 560 215" class="w-full h-auto select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="430" cy="95" r="55" stroke="rgba(255,255,255,0.10)" stroke-dasharray="3 3"/>
+                <circle cx="430" cy="95" r="85" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 4"/>
+                
+                <!-- LiDAR Scanning Cone -->
+                <polygon points="502,110 558,78 558,145" fill="url(#lidarGrad)" class="lidar-beam"/>
+                <defs>
+                  <linearGradient id="lidarGrad" x1="502" y1="110" x2="558" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Trailer Wireframe -->
+                <g id="truck-trailer">
+                  <rect x="28" y="34" width="318" height="106" rx="4" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.02)"/>
+                  <rect x="33" y="39" width="308" height="96" rx="2" stroke="rgba(255,255,255,0.32)" stroke-width="0.8"/>
+                  
+                  <line x1="80" y1="34" x2="80" y2="140" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="132" y1="34" x2="132" y2="140" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="184" y1="34" x2="184" y2="140" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="236" y1="34" x2="236" y2="140" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="288" y1="34" x2="288" y2="140" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+                  <line x1="28" y1="60" x2="346" y2="60" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="28" y1="87" x2="346" y2="87" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="28" y1="114" x2="346" y2="114" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+                  <line x1="28" y1="34" x2="132" y2="140" stroke="rgba(255,255,255,0.12)" stroke-width="0.7"/>
+                  <line x1="132" y1="34" x2="236" y2="140" stroke="rgba(255,255,255,0.12)" stroke-width="0.7"/>
+                  <line x1="236" y1="34" x2="346" y2="140" stroke="rgba(255,255,255,0.12)" stroke-width="0.7"/>
+
+                  <circle cx="80" cy="60" r="1.8" fill="#FFFFFF"/>
+                  <circle cx="132" cy="87" r="2.2" fill="#FDBA74"/>
+                  <circle cx="184" cy="60" r="1.8" fill="#FFFFFF"/>
+                  <circle cx="236" cy="114" r="1.8" fill="#FFFFFF"/>
+                  <circle cx="288" cy="87" r="2.2" fill="#FDBA74"/>
+
+                  <rect x="28" y="140" width="318" height="8" rx="2" stroke="#FFFFFF" stroke-width="1"/>
+                  <polyline points="255,148 255,168 246,168 264,168" stroke="#FFFFFF" stroke-width="1.1"/>
+                  <line x1="255" y1="156" x2="274" y2="148" stroke="rgba(255,255,255,0.6)" stroke-width="0.9"/>
+                </g>
+
+                <!-- Coupling Hitch -->
+                <rect x="346" y="132" width="18" height="10" rx="2" stroke="#FDBA74" stroke-width="1.1"/>
+
+                <!-- Tractor Cab -->
+                <g id="truck-cab">
+                  <path d="M362 142 L362 56 Q364 38 386 38 L426 38 Q444 40 455 72 L496 86 Q504 90 504 104 L504 142 Z" stroke="#FFFFFF" stroke-width="1.5" fill="rgba(255,255,255,0.03)"/>
+                  <path d="M424 46 L448 74 L424 74 Z" stroke="#FFFFFF" stroke-width="1.1" fill="rgba(255,255,255,0.07)"/>
+                  <rect x="372" y="48" width="44" height="26" rx="2" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+                  <line x1="394" y1="38" x2="394" y2="142" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <line x1="424" y1="38" x2="424" y2="142" stroke="rgba(255,255,255,0.32)" stroke-width="0.9"/>
+                  <line x1="362" y1="92" x2="504" y2="92" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+                  <line x1="362" y1="116" x2="504" y2="116" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+                  <rect x="496" y="96" width="8" height="32" rx="2" stroke="#FDBA74" stroke-width="1"/>
+                  <rect x="358" y="142" width="150" height="8" rx="2" stroke="#FFFFFF" stroke-width="1.2"/>
+                </g>
+
+                <!-- Wheels -->
+                <g class="wheel-spin" style="--wheel-speed: 3.4s;">
+                  <circle cx="72" cy="158" r="21" stroke="#FFFFFF" stroke-width="1.5" fill="#06070A"/>
+                  <circle cx="72" cy="158" r="14" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-dasharray="3 2"/>
+                  <circle cx="72" cy="158" r="6" stroke="#FDBA74" stroke-width="1.1"/>
+                  <line x1="51" y1="158" x2="93" y2="158" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                  <line x1="72" y1="137" x2="72" y2="179" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                </g>
+                <g class="wheel-spin" style="--wheel-speed: 3.4s;">
+                  <circle cx="122" cy="158" r="21" stroke="#FFFFFF" stroke-width="1.5" fill="#06070A"/>
+                  <circle cx="122" cy="158" r="14" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-dasharray="3 2"/>
+                  <circle cx="122" cy="158" r="6" stroke="#FDBA74" stroke-width="1.1"/>
+                  <line x1="101" y1="158" x2="143" y2="158" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                  <line x1="122" y1="137" x2="122" y2="179" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                </g>
+                <g class="wheel-spin" style="--wheel-speed: 3.4s;">
+                  <circle cx="378" cy="158" r="21" stroke="#FFFFFF" stroke-width="1.5" fill="#06070A"/>
+                  <circle cx="378" cy="158" r="14" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-dasharray="3 2"/>
+                  <circle cx="378" cy="158" r="6" stroke="#FDBA74" stroke-width="1.1"/>
+                  <line x1="357" y1="158" x2="399" y2="158" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                  <line x1="378" y1="137" x2="378" y2="179" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                </g>
+                <g class="wheel-spin" style="--wheel-speed: 3.4s;">
+                  <circle cx="476" cy="158" r="21" stroke="#FFFFFF" stroke-width="1.5" fill="#06070A"/>
+                  <circle cx="476" cy="158" r="14" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-dasharray="3 2"/>
+                  <circle cx="476" cy="158" r="6" stroke="#FDBA74" stroke-width="1.1"/>
+                  <line x1="455" y1="158" x2="497" y2="158" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                  <line x1="476" y1="137" x2="476" y2="179" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                </g>
+
+                <!-- Highway Line -->
+                <line x1="0" y1="181" x2="560" y2="181" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                <line x1="0" y1="189" x2="560" y2="189" stroke="#FDBA74" stroke-width="1.2" stroke-dasharray="14 16" class="road-dash"/>
+
+                <!-- Interactive Hotspot Pins -->
+                <g class="cursor-pointer" onclick="inspectTruckNode('cargo')">
+                  <circle cx="184" cy="87" r="9" fill="rgba(253,186,116,0.25)" stroke="#FDBA74" stroke-width="1.2"/>
+                  <circle cx="184" cy="87" r="3" fill="#FFFFFF"/>
+                </g>
+                <g class="cursor-pointer" onclick="inspectTruckNode('cab')">
+                  <circle cx="436" cy="64" r="9" fill="rgba(253,186,116,0.25)" stroke="#FDBA74" stroke-width="1.2"/>
+                  <circle cx="436" cy="64" r="3" fill="#FFFFFF"/>
+                </g>
+                <g class="cursor-pointer" onclick="inspectTruckNode('axle')">
+                  <circle cx="378" cy="158" r="9" fill="rgba(253,186,116,0.25)" stroke="#FDBA74" stroke-width="1.2"/>
+                  <circle cx="378" cy="158" r="3" fill="#FFFFFF"/>
+                </g>
+              </svg>
+
+              <!-- Tactile Pill Buttons for Inspecting Truck Parts -->
+              <div class="mt-2 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-muted">استكشف أجزاء الشاحنة:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="inspectTruckNode('cargo')" id="truck-btn-cargo" class="truck-node-btn text-[11px] px-3 py-1 rounded-full bg-white text-slate-950 font-bold transition-all">
+                    الحاوية الذكية
+                  </button>
+                  <button onclick="inspectTruckNode('cab')" id="truck-btn-cab" class="truck-node-btn text-[11px] px-3 py-1 rounded-full bg-white/[0.05] border border-white/15 text-silver hover:text-white transition-all">
+                    التوجيه الذاتي
+                  </button>
+                  <button onclick="inspectTruckNode('axle')" id="truck-btn-axle" class="truck-node-btn text-[11px] px-3 py-1 rounded-full bg-white/[0.05] border border-white/15 text-silver hover:text-white transition-all">
+                    مستشعرات GPS
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Node Telemetry Output Box -->
+            <div id="truck-node-readout" class="bento-subcard p-4 text-xs text-silver leading-relaxed">
+              <!-- Populated by JS -->
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 1: ORIGIN & EVOLUTION (قصة الفكرة ورحلة التطوير)
+  ===================================================================== -->
+  <section id="evolution" class="py-16 sm:py-24 bg-void border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold text-amberwarm">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberwarm"></span>
+            قصة الابتكار والتطوير
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">من فكرة مشروع التخرج إلى منظومة وكلاء الذكاء الاصطناعي</h2>
+          <p class="text-sm sm:text-base text-silver leading-relaxed">
+            رحلة تطوير المنصة التي ابتكرتها <strong class="text-white">نورة عايض الشهراني</strong> في جامعة بيشة، ثم طورتها بشكل مستقل في عصر الوكلاء لتكون أسرع وأكثر استقلالية.
+          </p>
+        </div>
+
+        <!-- Tactile Pill Toggle Switch -->
+        <div class="inline-flex rounded-full border border-white/15 bg-obsidian/80 p-1.5 shrink-0 backdrop-blur-md">
+          <button onclick="toggleEvolutionEra('both')" id="era-btn-both" class="era-btn text-xs px-4 py-2 rounded-full bg-white text-slate-950 font-bold transition-all">
+            عرض المرحلتين
+          </button>
+          <button onclick="toggleEvolutionEra('2024')" id="era-btn-2024" class="era-btn text-xs px-4 py-2 rounded-full text-silver hover:text-white transition-all">
+            البداية (2024)
+          </button>
+          <button onclick="toggleEvolutionEra('2026')" id="era-btn-2026" class="era-btn text-xs px-4 py-2 rounded-full text-silver hover:text-white transition-all">
+            التطوير بالوكلاء (2026)
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Stage Modern Glass Bento Cards -->
+      <div class="mt-10 grid lg:grid-cols-2 gap-6 reveal">
+        
+        <!-- STAGE 1: 2024 GRADUATION PROJECT -->
+        <div id="era-card-2024" class="bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+              <span class="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/[0.07] border border-white/15 text-silver">المرحلة الأولى • 2024</span>
+              <span class="text-xs text-muted">جامعة بيشة • مشروع التخرج</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">البداية: فكرة مشروع التخرج بجامعة بيشة</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              ابتكرت <strong class="text-white">نورة عايض الشهراني</strong> الفكرة الأساسية للمنصة لمعالجة صعوبة الربط في سلاسل الإمداد، ونفذتها مع فريق التخرج كمنصة ويب موحدة تربط الموردين والمستفيدين وشركات الشحن مع مساعد توصيات أولي.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="bento-subcard p-4 flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-xl bg-white/[0.07] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div class="text-xs sm:text-sm text-silver">
+                  <strong class="text-white block mb-0.5">منصة ربط موحدة لـ 4 أطراف:</strong>
+                  تجمع الموردين، المنشآت المستفيدة، شركات الشحن، وإدارة النظام في بوابة واحدة.
+                </div>
+              </div>
+              <div class="bento-subcard p-4 flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-xl bg-white/[0.07] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div class="text-xs sm:text-sm text-silver">
+                  <strong class="text-white block mb-0.5">مساعد توصيات أولي للمنتجات:</strong>
+                  يقترح أصنافاً أساسية بناءً على الفئة لكنه يتطلب مراجعة ومقارنة يدوية للأسعار.
+                </div>
+              </div>
+              <div class="bento-subcard p-4 flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-xl bg-white/[0.07] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div class="text-xs sm:text-sm text-silver">
+                  <strong class="text-white block mb-0.5">زمن التنسيق والربط (من يومين إلى 4 أيام):</strong>
+                  يعتمد على انتظار موافقة المورد ثم جدولة الشحن بشكل متتابع خطوة بخطوة.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-muted">
+            <span>نموذج التشغيل: بوابة ويب تفاعلية</span>
+            <span class="px-3 py-1 rounded-full bg-white/[0.05] text-silver">الإصدار التأسيسي</span>
+          </div>
+        </div>
+
+        <!-- STAGE 2: 2026 SOLO AGENTIC UPGRADE -->
+        <div id="era-card-2026" class="bento-card-accent p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+              <span class="text-xs font-bold px-3.5 py-1 rounded-full bg-amberwarm text-slate-950">المرحلة الثانية • 2026</span>
+              <span class="text-xs font-semibold text-amberwarm">تطوير شخصي متكامل</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">التطوير بعد التخرج: دمج وكلاء الذكاء الاصطناعي</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              بعد التخرج، طورت <strong class="text-white">نورة</strong> المنصة بنفسها لتواكب عصر الوكلاء الأذكياء، عبر إضافة <strong class="text-amberwarm">4 وكلاء مستقلين</strong> يتولون التنسيق والتفاوض والربط مع الشاحنات تلقائياً لتوفير الوقت بنسبة <strong class="text-white">94%</strong>.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="bento-subcard p-4 flex items-start gap-3.5 border-amberwarm/20">
+                <span class="w-7 h-7 rounded-xl bg-amberwarm/20 text-amberwarm text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✦</span>
+                <div class="text-xs sm:text-sm text-silver">
+                  <strong class="text-white block mb-0.5">4 وكلاء ذكاء اصطناعي يعملون بالتوازي:</strong>
+                  تحليل الاحتياج، التفاوض الآلي مع الموردين، جدولة الشحن، ومراقبة الشاحنات دون انتظار.
+                </div>
+              </div>
+              <div class="bento-subcard p-4 flex items-start gap-3.5 border-amberwarm/20">
+                <span class="w-7 h-7 rounded-xl bg-amberwarm/20 text-amberwarm text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✦</span>
+                <div class="text-xs sm:text-sm text-silver">
+                  <strong class="text-white block mb-0.5">عقود توريد ذكية في أقل من 5 ثوانٍ:</strong>
+                  تجهيز باقة متكاملة بأفضل أسعار الجملة وتعيين أسرع شركة شحن بضغطة زر.
+                </div>
+              </div>
+              <div class="bento-subcard p-4 flex items-start gap-3.5 border-amberwarm/20">
+                <span class="w-7 h-7 rounded-xl bg-amberwarm/20 text-amberwarm text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✦</span>
+                <div class="text-xs sm:text-sm text-silver">
+                  <strong class="text-white block mb-0.5">مراقبة استباقية عبر إنترنت الأشياء (IoT):</strong>
+                  تتبع حي لحركة الشاحنات وإرسال تنبيهات فورية لضمان الوصول في الوقت المحدد.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-silver">نموذج التشغيل: منظومة وكلاء ذاتية</span>
+            <span class="px-3 py-1 rounded-full bg-amberwarm/15 text-amberwarm font-semibold">توفير الوقت بنسبة 94%</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: PROBLEM, SOLUTION & UNIVERSITY OF BISHA RESEARCH METRICS
+  ===================================================================== -->
+  <section id="problem-solution" class="py-16 sm:py-24 bg-obsidian bg-ambient-mesh border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      
+      <!-- Header -->
+      <div class="max-w-3xl space-y-2.5 reveal">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold text-amberwarm">
+          <span class="w-1.5 h-1.5 rounded-full bg-amberwarm"></span>
+          القيمة المضافة والبحث الميداني
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">المشكلة والحل مدعومة ببيانات الدراسة الميدانية</h2>
+        <p class="text-sm sm:text-base text-silver leading-relaxed">
+          مقارنة واضحة بين التحديات التي تواجه المنشآت في سلاسل الإمداد التقليدية والحلول الذكية التي تقدمها المنصة بناءً على نتائج استبيان جامعة بيشة.
+        </p>
+      </div>
+
+      <!-- Split Modern Bento Cards: Problem vs Solution -->
+      <div class="grid lg:grid-cols-2 gap-6 reveal">
+        
+        <!-- LEFT: TRADITIONAL MARKET CHALLENGES -->
+        <div class="bento-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between pb-1">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white/[0.07] border border-white/10 flex items-center justify-center text-silver">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">تحديات سلاسل الإمداد التقليدية</h3>
+            </div>
+            <span class="text-[11px] px-3 py-1 rounded-full bg-white/[0.06] text-muted">الوضع السابق</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="bento-subcard p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">صعوبة الوصول المباشر لموردي الجملة</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.08] text-silver">76% من المنشآت</span>
+              </div>
+              <p class="text-xs text-silver leading-relaxed">تضطر 76% من المنشآت الصغيرة والناشئة للتعامل مع وسطاء بتكلفة أعلى لغياب منصة ربط مباشرة.</p>
+            </div>
+
+            <div class="bento-subcard p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">تشتت التواصل وفقدان تفاصيل الطلبات</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.08] text-silver">36% يعانون منها</span>
+              </div>
+              <p class="text-xs text-silver leading-relaxed">يعاني 36% من المشاركين من ضياع بيانات الطلبات وتأخر الردود عبر قنوات التواصل غير المنظمة.</p>
+            </div>
+
+            <div class="bento-subcard p-4 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">انفصال عملية الشراء عن تتبع الشاحنات</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.08] text-silver">غياب الرؤية الحية</span>
+              </div>
+              <p class="text-xs text-silver leading-relaxed">عدم وجود ربط لحظي مع شركات الشحن يؤدي لتأخير التوريد وصعوبة التخطيط المسبق للاستلام.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: AUTONOMOUS AGENT SOLUTION -->
+        <div class="bento-card-accent p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between pb-1">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amberwarm/15 border border-amberwarm/30 flex items-center justify-center text-amberwarm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">الحل الذكي بالوكلاء المستقلين</h3>
+            </div>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-amberwarm text-slate-950">منظومتنا المطورة</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="bento-subcard p-4 space-y-1.5 border-amberwarm/15">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">ربط مباشر وفوري بموردي الجملة المعتمدين</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">تفاوض آلي</span>
+              </div>
+              <p class="text-xs text-silver leading-relaxed">يقوم وكيل المطابقة بمقارنة العروض مباشرة لدى الموردين (Tech Innovators، Elite Furniture) وإغلاق أفضل سعر.</p>
+            </div>
+
+            <div class="bento-subcard p-4 space-y-1.5 border-amberwarm/15">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">حوكمة موحدة وأمان عالٍ لبيانات العقود</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">أولوية 66.7%</span>
+              </div>
+              <p class="text-xs text-silver leading-relaxed">سجل رقمي موحد يحفظ المواصفات وعروض الأسعار وحالة الاعتماد بخصوصية وأمان تام دون أي فقدان.</p>
+            </div>
+
+            <div class="bento-subcard p-4 space-y-1.5 border-amberwarm/15">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">جدولة شحن تلقائية وتحديثات IoT لحظية</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">أثر 68%</span>
+              </div>
+              <p class="text-xs text-silver leading-relaxed">تعيين تلقائي لشركة الشحن (Saudi FastShip Ltd) مع تتبع حي لحركة الشاحنة حتى التسليم النهائي.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Research Data Telemetry Bento Cards (University of Bisha Survey) -->
+      <div id="research" class="pt-4 reveal">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div>
+            <span class="text-xs font-semibold text-amberwarm block">نتائج الدراسة الميدانية • جامعة بيشة</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">المؤشرات البحثية التي وجّهت تصميم المنصة</h3>
+          </div>
+          <span class="text-xs px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-silver">استبيان احتياجات المنشآت</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          
+          <!-- Metric 1: 76% -->
+          <div class="bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>الفئة المستهدفة</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/[0.06] text-silver">48% + 28%</span>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-white">
+              <span class="counter" data-target="76">0</span>%
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-white hud-bar" data-width="76%" style="width: 0%; transition: width 1.3s ease;"></div>
+            </div>
+            <p class="text-xs text-silver leading-relaxed">منشآت صغيرة (48%) وناشئة (28%) تفتقر للوصول المباشر لموردي الجملة.</p>
+          </div>
+
+          <!-- Metric 2: 66.7% -->
+          <div class="bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>أمن البيانات</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">الأولوية الأولى</span>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-amberwarm">
+              <span class="counter" data-target="66.7" data-decimals="1">0</span>%
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-amberwarm hud-bar" data-width="66.7%" style="width: 0%; transition: width 1.3s ease;"></div>
+            </div>
+            <p class="text-xs text-silver leading-relaxed">يعتبرون <strong class="text-white">أمن البيانات والخصوصية</strong> العامل الأهم لاعتماد المنصة.</p>
+          </div>
+
+          <!-- Metric 3: 68% -->
+          <div class="bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>التتبع والذكاء</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/[0.06] text-silver">قرار الشراء</span>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-white">
+              <span class="counter" data-target="68">0</span>%
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-white hud-bar" data-width="68%" style="width: 0%; transition: width 1.3s ease;"></div>
+            </div>
+            <p class="text-xs text-silver leading-relaxed">يؤكدون أن <strong class="text-white">التتبع اللحظي</strong> وتوصيات الذكاء الاصطناعي حاسمة للقرار.</p>
+          </div>
+
+          <!-- Metric 4: 36% -->
+          <div class="bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>تحديات التواصل</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/[0.06] text-silver">فجوة السوق</span>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-slate-200">
+              <span class="counter" data-target="36">0</span>%
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-slate-300 hud-bar" data-width="36%" style="width: 0%; transition: width 1.3s ease;"></div>
+            </div>
+            <p class="text-xs text-silver leading-relaxed">يعانون من <strong class="text-white">مشاكل التواصل وفقدان البيانات</strong> في المنصات التقليدية.</p>
+          </div>
+
+          <!-- Metric 5: 80% -->
+          <div class="bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>قابلية التوسع</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">جاهزية النمو</span>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-amberwarm">
+              <span class="counter" data-target="80">0</span>%
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-amberwarm hud-bar" data-width="80%" style="width: 0%; transition: width 1.3s ease;"></div>
+            </div>
+            <p class="text-xs text-silver leading-relaxed">يشددون على <strong class="text-white">قابلية التوسع والمرونة</strong> لاستيعاب النمو المستقبلي.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: THE 4 AUTONOMOUS AGENTS & DIGITAL TRUST HANDSHAKE
+  ===================================================================== -->
+  <section id="agents" class="py-16 sm:py-24 bg-void border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="max-w-3xl space-y-2.5 reveal">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold text-amberwarm">
+          <span class="w-1.5 h-1.5 rounded-full bg-amberwarm"></span>
+          منظومة الوكلاء الأذكياء
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">كيف يعمل الوكلاء الأربعة لإتمام الربط في ثوانٍ؟</h2>
+        <p class="text-sm sm:text-base text-silver leading-relaxed">
+          تتعاون 4 وكلاء ذكاء اصطناعي لإبرام العقود وتوجيه الشاحنات ومراقبة الجودة؛ اختر أي وكيل لاستعراض دوره وتدفق بياناته.
+        </p>
+      </div>
+
+      <!-- Interactive Topology Grid: Left Handshake Visual + Right 4 Agent Bento Cards -->
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch reveal">
+        
+        <!-- Halftone & Wireframe Digital Trust Handshake Bento Card -->
+        <div class="lg:col-span-5 bento-card p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs pb-3">
+            <span class="px-3 py-1 rounded-full bg-white/[0.06] text-silver">أمان وموثوقية</span>
+            <span class="font-bold text-white">ميثاق التوافق الذكي</span>
+            <span class="px-3 py-1 rounded-full bg-amberwarm/15 text-amberwarm font-semibold">عقد موثّق</span>
+          </div>
+
+          <!-- Geometric Halftone & Wireframe Handshake Illustration -->
+          <div class="relative my-3 rounded-2xl bg-obsidian/90 border border-white/10 p-3.5 overflow-hidden">
+            <svg viewBox="0 0 420 260" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="halftoneMesh" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.25" fill="#FFFFFF" fill-opacity="0.85"/>
+                </pattern>
+                <pattern id="wireGrid" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.8"/>
+                </pattern>
+              </defs>
+
+              <circle cx="210" cy="185" r="95" stroke="rgba(255,255,255,0.12)" stroke-width="0.9"/>
+              <circle cx="210" cy="185" r="140" stroke="rgba(255,255,255,0.07)" stroke-width="0.9"/>
+              <line x1="18" y1="22" x2="155" y2="95" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+              <circle cx="155" cy="95" r="4" stroke="#FDBA74" stroke-width="1.2"/>
+
+              <!-- Left Hand (Beneficiary / Enterprise) -->
+              <path d="M0 52 L112 96 Q148 82 184 96 L252 128 Q266 138 254 148 L224 142 L268 164 Q276 174 264 180 L214 162 L254 184 Q260 194 248 198 L198 178 L232 198 Q236 206 224 208 L158 182 Q122 168 92 146 L0 112 Z"
+                    fill="url(#halftoneMesh)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+
+              <!-- Right Hand (Autonomous AI Agent) -->
+              <path d="M420 56 L308 98 Q266 76 224 92 L176 114 Q166 124 182 132 L218 118 L254 136 L226 168 Q214 184 196 186 L154 180 Q138 176 144 162 L172 134 L132 154 Q118 160 124 144 L166 110 Q204 82 252 84 L420 24 Z"
+                    fill="url(#wireGrid)" stroke="#FFFFFF" stroke-width="1.25"/>
+
+              <circle cx="206" cy="136" r="6" fill="#FDBA74" class="pulse-dot"/>
+              <circle cx="206" cy="136" r="16" stroke="#FDBA74" stroke-width="0.9" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+
+          <div class="bento-subcard p-4 space-y-1 text-xs text-silver">
+            <p class="font-bold text-white">بروتوكول التوافق الذاتي بين الأطراف</p>
+            <p class="leading-relaxed">يجمع الوكلاء بين متطلبات الجهة المستفيدة وقدرات الموردين وشركات الشحن في عقد رقمي موثّق خلال ثوانٍ.</p>
+          </div>
+        </div>
+
+        <!-- Right 4 Clickable Bento Agent Cards + Inspector (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          
+          <div class="grid sm:grid-cols-2 gap-4">
+            <!-- Agent 01 -->
+            <button onclick="selectAgentCard(1)" id="agent-card-1" class="agent-card bento-card-accent text-right p-5 transition-all">
+              <div class="flex items-center justify-between text-xs mb-2.5">
+                <span class="font-bold text-amberwarm">الوكيل الأول</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-slate-950 font-bold">مفعّل</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">وكيل تحليل الاحتياج والمواصفات</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">يفهم طلب الجهة المستفيدة بلغة طبيعية ويحوله لقائمة توريد فنية دقيقة ومتكاملة.</p>
+            </button>
+
+            <!-- Agent 02 -->
+            <button onclick="selectAgentCard(2)" id="agent-card-2" class="agent-card bento-card text-right p-5 transition-all">
+              <div class="flex items-center justify-between text-xs mb-2.5">
+                <span class="font-semibold text-silver">الوكيل الثاني</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">جاهز</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">وكيل المطابقة والتفاوض مع الموردين</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">يقارن المخزون والأسعار وتقييمات الموردين (Tech Innovators، Elite Furniture) ويختار الأفضل.</p>
+            </button>
+
+            <!-- Agent 03 -->
+            <button onclick="selectAgentCard(3)" id="agent-card-3" class="agent-card bento-card text-right p-5 transition-all">
+              <div class="flex items-center justify-between text-xs mb-2.5">
+                <span class="font-semibold text-silver">الوكيل الثالث</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">جاهز</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">وكيل اللوجستيات وتوجيه الشاحنات</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">يربط الطلب تلقائياً مع شركات النقل مثل Saudi FastShip Ltd ويحدد أسرع مسار جغرافي.</p>
+            </button>
+
+            <!-- Agent 04 -->
+            <button onclick="selectAgentCard(4)" id="agent-card-4" class="agent-card bento-card text-right p-5 transition-all">
+              <div class="flex items-center justify-between text-xs mb-2.5">
+                <span class="font-semibold text-silver">الوكيل الرابع</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">جاهز</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">وكيل المراقبة اللحظية وإدارة المخاطر</h3>
+              <p class="text-xs text-silver mt-1.5 leading-relaxed">يتتبع الشحنة عبر مستشعرات IoT ويرسل تنبيهات استباقية لضمان التسليم في الوقت المحدد.</p>
+            </button>
+          </div>
+
+          <!-- Selected Agent Deep-Dive Bento Panel -->
+          <div id="agent-detail-box" class="bento-card p-5 sm:p-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: LIVE MULTI-AGENT SUPPLY CHAIN SIMULATOR (المحاكي التفاعلي)
+  ===================================================================== -->
+  <section id="simulator" class="py-16 sm:py-24 bg-obsidian bg-ambient-mesh border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Section Header + Live KPI Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold text-amberwarm">
+            <span class="w-2 h-2 rounded-full bg-amberwarm pulse-dot"></span>
+            تجربة تفاعلية حية
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">المحاكي التفاعلي للمنصة والوكلاء</h2>
+          <p class="text-sm sm:text-base text-silver max-w-2xl">
+            شغّل الوكلاء الأربعة لإتمام صفقة توريد كاملة في ثوانٍ، ثم تنقّل بين <strong class="text-white">بوابة المستفيد</strong>، <strong class="text-white">لوحة الموردين</strong>، و<strong class="text-white">مركز تتبع الشاحنات</strong> لمتابعة دورة الإمداد حياً.
+          </p>
+        </div>
+
+        <!-- Global System KPIs Pill Bar -->
+        <div class="bento-card px-2 py-2 flex items-center divide-x divide-x-reverse divide-white/10 shrink-0">
+          <div class="px-4 py-1 text-center">
+            <span class="text-[11px] text-muted block">إجمالي العقود</span>
+            <span id="kpi-total-orders" class="font-display text-lg font-bold text-white">1</span>
+          </div>
+          <div class="px-4 py-1 text-center">
+            <span class="text-[11px] text-muted block">قيد التجهيز والشحن</span>
+            <span id="kpi-active-orders" class="font-display text-lg font-bold text-amberwarm">1</span>
+          </div>
+          <div class="px-4 py-1 text-center">
+            <span class="text-[11px] text-muted block">تم التسليم</span>
+            <span id="kpi-delivered-orders" class="font-display text-lg font-bold text-white">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN SIMULATOR GLASS CONTAINER -->
+      <div class="bento-card overflow-hidden reveal">
+        
+        <!-- 4-Tab Pill Navigation Bar -->
+        <div class="bg-white/[0.02] border-b border-white/[0.08] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            
+            <button onclick="switchSimTab('orchestrator')" id="sim-tab-orchestrator" class="sim-tab-btn px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 bg-white text-slate-950 transition-all shadow-md">
+              <span>غرفة عمليات الوكلاء</span>
+            </button>
+
+            <button onclick="switchSimTab('beneficiary')" id="sim-tab-beneficiary" class="sim-tab-btn px-4 py-2.5 rounded-full text-xs font-medium flex items-center gap-2 bg-white/[0.05] border border-white/10 text-silver hover:text-white transition-all">
+              <span>بوابة المستفيد والكتالوج</span>
+              <span id="badge-cart-items" class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white font-bold">0</span>
+            </button>
+
+            <button onclick="switchSimTab('supplier')" id="sim-tab-supplier" class="sim-tab-btn px-4 py-2.5 rounded-full text-xs font-medium flex items-center gap-2 bg-white/[0.05] border border-white/10 text-silver hover:text-white transition-all">
+              <span>لوحة تحكم الموردين</span>
+              <span id="badge-supplier-orders" class="text-[11px] px-2 py-0.5 rounded-full bg-amberwarm/20 text-amberwarm font-bold">0</span>
+            </button>
+
+            <button onclick="switchSimTab('shipping')" id="sim-tab-shipping" class="sim-tab-btn px-4 py-2.5 rounded-full text-xs font-medium flex items-center gap-2 bg-white/[0.05] border border-white/10 text-silver hover:text-white transition-all">
+              <span>مركز تتبع الشاحنات (IoT)</span>
+              <span id="badge-shipping-orders" class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white font-bold">1</span>
+            </button>
+
+          </div>
+
+          <button onclick="resetSimulatorData()" class="text-xs px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] text-silver hover:text-white hover:bg-white/10 transition-colors">
+            إعادة ضبط المحاكي
+          </button>
+        </div>
+
+        <!-- TAB CONTENT AREA -->
+        <div class="p-5 sm:p-7">
+          
+          <!-- ===============================================================
+               TAB 1: AI MULTI-AGENT ORCHESTRATOR + 3D WIREFRAME AI CORE
+          =============================================================== -->
+          <div id="sim-panel-orchestrator" class="sim-panel space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              
+              <!-- Right Column: 3D Wireframe AI Core + Scenario Controls (5 cols) -->
+              <div class="lg:col-span-5 space-y-5">
+                
+                <!-- 3D Wireframe Polyhedral AI Core Hologram -->
+                <div class="bento-subcard p-4 relative">
+                  <div class="flex items-center justify-between text-xs text-muted mb-1">
+                    <span class="font-semibold text-white">نواة الذكاء الاصطناعي التفاعلية</span>
+                    <span id="core-state-label" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-silver">جاهزة للعمل</span>
+                  </div>
+                  <canvas id="ai-core-canvas" class="w-full h-44 block"></canvas>
+                  <div class="flex items-center justify-between text-[11px] text-muted mt-1 pt-2.5 border-t border-white/[0.07]">
+                    <span>ربط متوازي بين الوكلاء الأربعة</span>
+                    <span class="text-amberwarm font-semibold">استجابة فورية</span>
+                  </div>
+                </div>
+
+                <!-- Scenario Presets & Prompt Form -->
+                <div class="bento-subcard p-5 space-y-4">
+                  <div>
+                    <span class="text-xs font-bold text-amberwarm block mb-2.5">اختر سيناريو توريد جاهز للتجربة:</span>
+                    <div class="space-y-2">
+                      <button onclick="loadScenario('tourism')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
+                        <span>تجهيز مكتب سياحي متكامل</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">سيناريو 1</span>
+                      </button>
+                      <button onclick="loadScenario('charity')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
+                        <span>توريد أجهزة تقنية لجمعية خيرية</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">سيناريو 2</span>
+                      </button>
+                      <button onclick="loadScenario('riyadhStartup')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
+                        <span>تأثيث مقر شركة ناشئة في الرياض</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">سيناريو 3</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="agent-request-input" class="block text-xs font-semibold text-silver mb-2">أو اكتب احتياج منشأتك بلغة طبيعية:</label>
+                    <textarea id="agent-request-input" rows="2" class="w-full rounded-xl border border-white/15 bg-obsidian/80 p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-amberwarm transition-colors" placeholder="مثال: نحتاج تجهيز مكتب شركة ناشئة بـ 5 أجهزة محمولة ومكاتب..."></textarea>
+                  </div>
+
+                  <button id="run-agents-btn" onclick="executeMultiAgentWorkflow()" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-amberwarm text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-white/5">
+                    <span>تشغيل الوكلاء للربط الفوري</span>
+                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- Left Column: Live Agent Activity & Smart Contract Offer (7 cols) -->
+              <div class="lg:col-span-7 bento-subcard p-5 sm:p-6 space-y-5 min-h-[460px] flex flex-col justify-between">
+                
+                <!-- Live Activity Feed -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+                    <span class="font-display text-sm sm:text-base font-bold text-white">خطوات التنسيق الذكي بين الوكلاء</span>
+                    <span id="agent-timer-badge" class="text-[11px] px-3 py-1 rounded-full bg-white/[0.06] text-silver">بانتظار التشغيل</span>
+                  </div>
+
+                  <div id="agent-execution-log" class="space-y-2.5">
+                    <!-- Dynamic Agent Steps -->
+                  </div>
+                </div>
+
+                <!-- Unified Smart Contract Deal Output -->
+                <div id="agent-unified-offer" class="rounded-2xl border border-amberwarm/25 bg-gradient-to-br from-white/[0.05] to-transparent p-5 space-y-4">
+                  <!-- Populated by JS -->
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 2: BENEFICIARY PORTAL & CATALOG (بوابة المستفيد والكتالوج)
+          =============================================================== -->
+          <div id="sim-panel-beneficiary" class="sim-panel hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              
+              <!-- Product Catalog (8 cols) -->
+              <div class="lg:col-span-8 space-y-4">
+                <div class="bento-subcard p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-semibold text-amberwarm block">الموردون المعتمدون</span>
+                    <h3 class="font-display text-base font-bold text-white">كتالوج المنتجات والخدمات</h3>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" id="category-filter-bar">
+                    <button onclick="filterProducts('all')" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950">الكل</button>
+                    <button onclick="filterProducts('الإلكترونيات')" data-cat="الإلكترونيات" class="cat-btn px-3.5 py-1.5 rounded-full text-xs bg-white/[0.05] border border-white/10 text-silver hover:text-white">الإلكترونيات</button>
+                    <button onclick="filterProducts('الأثاث المكتبي')" data-cat="الأثاث المكتبي" class="cat-btn px-3.5 py-1.5 rounded-full text-xs bg-white/[0.05] border border-white/10 text-silver hover:text-white">الأثاث المكتبي</button>
+                    <button onclick="filterProducts('المستلزمات المكتبية')" data-cat="المستلزمات المكتبية" class="cat-btn px-3.5 py-1.5 rounded-full text-xs bg-white/[0.05] border border-white/10 text-silver hover:text-white">المستلزمات</button>
+                    <button onclick="filterProducts('القرطاسية')" data-cat="القرطاسية" class="cat-btn px-3.5 py-1.5 rounded-full text-xs bg-white/[0.05] border border-white/10 text-silver hover:text-white">القرطاسية</button>
+                  </div>
+                </div>
+
+                <div id="products-grid" class="grid sm:grid-cols-2 gap-4">
+                  <!-- Products rendered via JS -->
+                </div>
+              </div>
+
+              <!-- Cart & Live Beneficiary Orders (4 cols) -->
+              <div class="lg:col-span-4 space-y-5">
+                <div class="bento-subcard p-5 space-y-4">
+                  <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+                    <h4 class="font-display text-sm font-bold text-white">سلة مشتريات الجهة</h4>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">جمعية أميرة الخيرية</span>
+                  </div>
+
+                  <div id="beneficiary-cart-list" class="space-y-2 max-h-52 overflow-y-auto">
+                    <!-- Cart items -->
+                  </div>
+
+                  <div class="border-t border-white/[0.08] pt-3 flex items-center justify-between">
+                    <span class="text-xs text-silver">الإجمالي:</span>
+                    <span id="beneficiary-cart-total" class="font-display text-base font-bold text-white">0 ريال</span>
+                  </div>
+
+                  <button onclick="submitManualCartOrder()" class="w-full py-3 px-4 rounded-full bg-white hover:bg-amberwarm text-slate-950 font-bold text-xs transition-colors">
+                    إرسال الطلب إلى الموردين
+                  </button>
+                </div>
+
+                <!-- Live Orders Status Feed -->
+                <div class="bento-subcard p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-display text-sm font-bold text-white">متابعة الطلبات الحية</h4>
+                    <span class="w-2 h-2 rounded-full bg-amberwarm pulse-dot"></span>
+                  </div>
+                  <div id="beneficiary-orders-feed" class="space-y-3">
+                    <!-- Orders feed -->
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 3: SUPPLIER CONSOLE (لوحة تحكم الموردين)
+          =============================================================== -->
+          <div id="sim-panel-supplier" class="sim-panel hidden space-y-6">
+            <div class="bento-subcard p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-semibold text-amberwarm block">بوابة الموردين المعتمدين</span>
+                <h3 class="font-display text-lg font-bold text-white mt-0.5">لوحة تحكم الموردين وإدارة العقود الواردة</h3>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-obsidian/70 px-2 py-2 flex items-center divide-x divide-x-reverse divide-white/10">
+                <div class="px-4 py-1 text-center">
+                  <span class="text-[11px] text-muted block">المنتجات</span>
+                  <span id="sup-kpi-products" class="font-display text-base font-bold text-white">6</span>
+                </div>
+                <div class="px-4 py-1 text-center">
+                  <span class="text-[11px] text-muted block">طلبات جديدة</span>
+                  <span id="sup-kpi-orders" class="font-display text-base font-bold text-amberwarm">0</span>
+                </div>
+                <div class="px-4 py-1 text-center">
+                  <span class="text-[11px] text-muted block">المبيعات المعتمدة</span>
+                  <span id="sup-kpi-revenue" class="font-display text-base font-bold text-white">3,100 ريال</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="supplier-queue-grid" class="grid md:grid-cols-2 gap-4">
+              <!-- Supplier incoming orders -->
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 4: SHIPPING & WIREFRAME TRUCK TELEMETRY (مركز تتبع الشاحنات)
+          =============================================================== -->
+          <div id="sim-panel-shipping" class="sim-panel hidden space-y-6">
+            <div class="bento-subcard p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-semibold text-amberwarm block">الناقل اللوجستي: Saudi FastShip Ltd</span>
+                <h3 class="font-display text-lg font-bold text-white mt-0.5">مركز تتبع الشاحنات ومستشعرات IoT اللحظية</h3>
+                <p class="text-xs text-silver mt-0.5">حدّث مرحلة الشحنة لمحاكاة حركة الشاحنة وتحديث الحالة مباشرة لدى المستفيد.</p>
+              </div>
+              <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amberwarm/30 bg-amberwarm/10 text-xs font-semibold text-amberwarm">
+                <span class="w-2 h-2 rounded-full bg-amberwarm pulse-dot"></span>
+                <span>البث المباشر للشاحنات متصل</span>
+              </div>
+            </div>
+
+            <div id="shipping-fleet-grid" class="grid md:grid-cols-2 gap-4">
+              <!-- Shipping cards -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER: MODERN ARCHITECTURAL SIGNATURE
+  ===================================================================== -->
+  <footer class="bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+      
+      <div class="text-center lg:text-right space-y-1.5">
+        <div class="flex items-center justify-center lg:justify-start gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amberwarm"></span>
+          <span class="font-display text-base font-bold text-white">منصة سلسلة الإمداد الذكية — Smart Supply Chain</span>
+        </div>
+        <p class="text-xs sm:text-sm text-silver">
+          ابتكار الفكرة وتطوير منظومة الوكلاء: <strong class="text-white">نورة عايض الشهراني (Noura Ayed Al-Shahrani)</strong>
+        </p>
+      </div>
+
+      <!-- Direct Social & Contact Pill Links -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">
+        <a href="https://www.linkedin.com/in/noura-alshahrani1" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white hover:text-slate-950 transition-all">
+          LinkedIn
+        </a>
+        <a href="https://github.com/noura-alshahrani" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white hover:text-slate-950 transition-all">
+          GitHub
+        </a>
+        <a href="mailto:noura.alshahrannii@gmail.com" class="px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-silver hover:text-white hover:border-white/30 transition-all">
+          noura.alshahrannii@gmail.com
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: NEURAL MESH CANVAS, 3D AI CORE, WIREFRAME TRUCK & SIMULATOR
+  ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. MOBILE NAVIGATION & SCROLL REVEAL + ANIMATED GAUGES
+    // -----------------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.counter').forEach(runCounter);
+          entry.target.querySelectorAll('.hud-bar').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function runCounter(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = 'true';
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1250;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Modern Rounded Glass Toast Helper (Zero alert() usage)
+    function showToast(msg, isAmber = false) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3.5 rounded-2xl border backdrop-blur-xl bg-void/90 text-xs font-medium shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 flex items-center gap-2.5 ${
+        isAmber ? 'border-amberwarm/40 text-amberwarm' : 'border-white/20 text-white'
+      }`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${isAmber ? 'bg-amberwarm' : 'bg-white'}"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. HERO HTML5 NEURAL SUPPLY MESH CANVAS
+    // -----------------------------------------------------------------------
+    function initNeuralMeshCanvas() {
+      const canvas = document.getElementById('neural-mesh-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0;
+      let nodes = [];
+      let mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+        const count = Math.min(50, Math.max(24, Math.floor(width / 28)));
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: (Math.random() - 0.5) * 0.38,
+          r: i % 7 === 0 ? 2.6 : 1.6,
+          isAmber: i % 7 === 0
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      resize();
+
+      let pulseT = 0;
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        pulseT += 0.015;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          const dxm = mouse.x - n.x;
+          const dym = mouse.y - n.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 170) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(253, 186, 116, ${(1 - distM / 170) * 0.32})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * 0.22;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+
+              if ((i + j) % 9 === 0) {
+                const prog = (pulseT + i * 0.2) % 1;
+                const px = n.x + (m.x - n.x) * prog;
+                const py = n.y + (m.y - n.y) * prog;
+                ctx.beginPath();
+                ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#FDBA74';
+                ctx.fill();
+              }
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.isAmber ? '#FDBA74' : 'rgba(255, 255, 255, 0.82)';
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. 3D WIREFRAME AI CORE CANVAS
+    // -----------------------------------------------------------------------
+    let aiCoreHyperSpeed = false;
+
+    function initAiCoreCanvas() {
+      const canvas = document.getElementById('ai-core-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCore() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width || 320;
+        canvas.height = rect.height || 176;
+      }
+      resizeCore();
+      window.addEventListener('resize', resizeCore);
+
+      const t = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+        [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+        [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]
+      ].map(v => {
+        const len = Math.hypot(v[0], v[1], v[2]);
+        return [v[0] / len, v[1] / len, v[2] / len];
+      });
+
+      const edges = [];
+      for (let i = 0; i < rawVerts.length; i++) {
+        for (let j = i + 1; j < rawVerts.length; j++) {
+          const d = Math.hypot(
+            rawVerts[i][0] - rawVerts[j][0],
+            rawVerts[i][1] - rawVerts[j][1],
+            rawVerts[i][2] - rawVerts[j][2]
+          );
+          if (d < 1.15) edges.push([i, j]);
+        }
+      }
+
+      let angleY = 0;
+      let angleX = 0.35;
+
+      function renderCore() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const speed = aiCoreHyperSpeed ? 0.048 : 0.011;
+        angleY += speed;
+        angleX = Math.sin(angleY * 0.5) * 0.32;
+
+        const radius = Math.min(w, h) * 0.36;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
+        ctx.strokeStyle = aiCoreHyperSpeed ? 'rgba(253, 186, 116, 0.45)' : 'rgba(255, 255, 255, 0.14)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const projected = rawVerts.map(([x, y, z]) => {
+          let x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+          let z1 = z * Math.cos(angleY) + x * Math.sin(angleY);
+          let y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+          let z2 = z1 * Math.cos(angleX) + y * Math.sin(angleX);
+
+          const scale = 2.6 / (2.6 - z2);
+          return {
+            px: cx + x1 * radius * scale,
+            py: cy + y2 * radius * scale,
+            z: z2
+          };
+        });
+
+        edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
+          const avgZ = (p1.z + p2.z) * 0.5;
+          const alpha = 0.25 + (avgZ + 1) * 0.35;
+          ctx.beginPath();
+          ctx.moveTo(p1.px, p1.py);
+          ctx.lineTo(p2.px, p2.py);
+          ctx.strokeStyle = aiCoreHyperSpeed
+            ? `rgba(253, 186, 116, ${alpha})`
+            : `rgba(255, 255, 255, ${alpha})`;
+          ctx.lineWidth = aiCoreHyperSpeed ? 1.3 : 0.95;
+          ctx.stroke();
+        });
+
+        projected.forEach((p, idx) => {
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, idx % 3 === 0 ? 2.6 : 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = (idx % 3 === 0 || aiCoreHyperSpeed) ? '#FDBA74' : '#FFFFFF';
+          ctx.fill();
+        });
+
+        requestAnimationFrame(renderCore);
+      }
+      renderCore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. HERO WIREFRAME TRUCK HOTSPOT INSPECTOR & SPEED CONTROL
+    // -----------------------------------------------------------------------
+    const truckNodesInfo = {
+      cargo: {
+        title: 'الحاوية الذكية وحماية البضائع',
+        text: 'حاوية مزودة بمستشعرات إنترنت الأشياء لمراقبة الوزن (14.2 طن)، درجة الحرارة (21.4°م)، وقفل الأمان الرقمي المرتبط بعقد التوريد.'
+      },
+      cab: {
+        title: 'وحدة التوجيه الذاتي الذكي',
+        text: 'نظام ملاحة متصل مباشرة بوكيل اللوجستيات لاختيار أسرع مسار وتجنب الازدحام المروري لحظياً بين المدن.'
+      },
+      axle: {
+        title: 'تتبع الموقع والحالة اللحظية',
+        text: 'إرسال إحداثيات GPS دقيقة وتحديثات حالة الشحنة كل 3 ثوانٍ إلى لوحة المستفيد ووكيل إدارة المخاطر.'
+      }
+    };
+
+    function inspectTruckNode(key) {
+      document.querySelectorAll('.truck-node-btn').forEach(btn => {
+        btn.className = 'truck-node-btn text-[11px] px-3 py-1 rounded-full bg-white/[0.05] border border-white/15 text-silver hover:text-white transition-all';
+      });
+      document.getElementById(`truck-btn-${key}`).className =
+        'truck-node-btn text-[11px] px-3 py-1 rounded-full bg-white text-slate-950 font-bold transition-all';
+
+      const info = truckNodesInfo[key];
+      document.getElementById('truck-node-readout').innerHTML = `
+        <span class="text-xs font-bold text-amberwarm block mb-1">${info.title}</span>
+        <p>${info.text}</p>
+      `;
+    }
+
+    function boostWireframeTruckSpeed(isBoosted) {
+      const wheels = document.querySelectorAll('.wheel-spin');
+      const road = document.querySelector('.road-dash');
+      const speedReadout = document.getElementById('hero-truck-speed-readout');
+      const badge = document.getElementById('hero-truck-status-badge');
+
+      if (isBoosted) {
+        wheels.forEach(w => w.style.setProperty('--wheel-speed', '1.1s'));
+        if (road) road.style.setProperty('--road-speed', '0.75s');
+        if (speedReadout) speedReadout.textContent = 'السرعة: 112 كم/س (انطلاق سريع)';
+        if (badge) {
+          badge.textContent = 'تم إطلاق الشحنة';
+          badge.className = 'text-[11px] font-bold px-3 py-1 rounded-full bg-amberwarm text-slate-950';
+        }
+      } else {
+        wheels.forEach(w => w.style.setProperty('--wheel-speed', '3.4s'));
+        if (road) road.style.setProperty('--road-speed', '2.2s');
+        if (speedReadout) speedReadout.textContent = 'السرعة: 88 كم/س';
+        if (badge) {
+          badge.textContent = 'في مسار التوصيل';
+          badge.className = 'text-[11px] font-semibold px-3 py-1 rounded-full bg-white/10 text-white border border-white/15';
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. EVOLUTION ERA FILTER (2024 vs 2026)
+    // -----------------------------------------------------------------------
+    function toggleEvolutionEra(mode) {
+      document.querySelectorAll('.era-btn').forEach(btn => {
+        btn.className = 'era-btn text-xs px-4 py-2 rounded-full text-silver hover:text-white transition-all';
+      });
+      document.getElementById(`era-btn-${mode}`).className =
+        'era-btn text-xs px-4 py-2 rounded-full bg-white text-slate-950 font-bold transition-all';
+
+      const c24 = document.getElementById('era-card-2024');
+      const c26 = document.getElementById('era-card-2026');
+
+      if (mode === 'both') {
+        c24.classList.remove('opacity-40');
+        c26.classList.remove('opacity-40');
+      } else if (mode === '2024') {
+        c24.classList.remove('opacity-40');
+        c26.classList.add('opacity-40');
+      } else {
+        c26.classList.remove('opacity-40');
+        c24.classList.add('opacity-40');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. FOUR AUTONOMOUS AGENTS ARCHITECTURE INSPECTOR
+    // -----------------------------------------------------------------------
+    const agentsDetails = {
+      1: {
+        badge: 'الوكيل الأول • تحليل الاحتياج',
+        title: 'وكيل تحليل الاحتياج والمواصفات',
+        desc: 'يستقبل وصف المشروع من الجهة الحكومية أو الشركة الناشئة بلغة عربية طبيعية، ويستنتج الأصناف المطلوبة، المواصفات الفنية، والكميات المثلى.',
+        input: 'وصف المشروع + الميزانية المستهدفة + المدينة',
+        output: 'قائمة بنود فنية مهيكلة وجاهزة للتسعير'
+      },
+      2: {
+        badge: 'الوكيل الثاني • المطابقة والتفاوض',
+        title: 'وكيل المطابقة والتفاوض مع الموردين',
+        desc: 'يتواصل آلياً مع قواعد بيانات الموردين المعتمدين (Tech Innovators، Elite Furniture، Smart Office Supplies) لمقارنة المخزون الحي وإغلاق أفضل سعر جملة.',
+        input: 'قائمة البنود الفنية + مخزون الموردين الحي',
+        output: 'عقد توريد موحد بأفضل تكلفة إجمالية'
+      },
+      3: {
+        badge: 'الوكيل الثالث • اللوجستيات والشحن',
+        title: 'وكيل اللوجستيات وتوجيه الشاحنات',
+        desc: 'يعمل بالتوازي لحجز شاحنة نقل مناسبة لدى شركات الشحن (Saudi FastShip Ltd) وحساب المسار الأسرع بناءً على موقع المستودع والجهة المستفيدة.',
+        input: 'موقع المستودع والوجهة + حجم الحمولة',
+        output: 'بوليصة شحن رقمية وجدولة استلام فورية'
+      },
+      4: {
+        badge: 'الوكيل الرابع • المراقبة الذكية',
+        title: 'وكيل المراقبة اللحظية وإدارة المخاطر',
+        desc: 'يرصد تدفق إشارات إنترنت الأشياء من الشاحنة طوال الرحلة، ويحلل سرعة الحركة ودرجة الحرارة لإرسال تنبيهات استباقية ومنع أي تأخير.',
+        input: 'بيانات GPS وحساسات الحاوية اللحظية',
+        output: 'مؤشر سلامة الشحنة وتحديثات حية للمستفيد'
+      }
+    };
+
+    function selectAgentCard(num) {
+      document.querySelectorAll('.agent-card').forEach((card, idx) => {
+        const isSelected = idx + 1 === num;
+        card.className = isSelected
+          ? 'agent-card bento-card-accent text-right p-5 transition-all'
+          : 'agent-card bento-card text-right p-5 transition-all opacity-80 hover:opacity-100';
+        const badge = card.querySelector('span:last-child');
+        if (badge) {
+          badge.textContent = isSelected ? 'مفعّل' : 'جاهز';
+          badge.className = isSelected
+            ? 'text-[11px] px-2.5 py-0.5 rounded-full bg-white text-slate-950 font-bold'
+            : 'text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver';
+        }
+      });
+
+      const info = agentsDetails[num];
+      document.getElementById('agent-detail-box').innerHTML = `
+        <div class="grid md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-7 space-y-1.5">
+            <span class="text-xs font-semibold text-amberwarm block">${info.badge}</span>
+            <h4 class="font-display text-lg font-bold text-white">${info.title}</h4>
+            <p class="text-xs sm:text-sm text-silver leading-relaxed">${info.desc}</p>
+          </div>
+          <div class="md:col-span-5 space-y-2.5 text-xs">
+            <div class="bento-subcard p-3.5">
+              <span class="text-muted block text-[11px] mb-0.5">المدخلات التي يستقبلها:</span>
+              <span class="text-white font-semibold">${info.input}</span>
+            </div>
+            <div class="bento-subcard p-3.5 border-amberwarm/20">
+              <span class="text-amberwarm block text-[11px] mb-0.5">المخرجات التي ينتجها:</span>
+              <span class="text-white font-semibold">${info.output}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. SIMULATOR DATA & MULTI-AGENT WORKFLOW ENGINE
+    // -----------------------------------------------------------------------
+    const catalogData = [
+      { id: 'prd-1', name: 'حاسب محمول للأعمال (Laptop)', category: 'الإلكترونيات', supplier: 'Tech Innovators', price: 1500, unit: 'جهاز' },
+      { id: 'prd-2', name: 'سماعات رأس احترافية (Headphones)', category: 'المستلزمات المكتبية', supplier: 'Smart Office Supplies', price: 100, unit: 'قطعة' },
+      { id: 'prd-3', name: 'كرسي مكتب مريح (Office Chair)', category: 'الأثاث المكتبي', supplier: 'Elite Furniture', price: 200, unit: 'كرسي' },
+      { id: 'prd-4', name: 'مكتب عمل تنفيذي (Desk)', category: 'الأثاث المكتبي', supplier: 'Elite Furniture', price: 350, unit: 'مكتب' },
+      { id: 'prd-5', name: 'ورق طباعة A4 (Printer Paper)', category: 'القرطاسية', supplier: 'Stationery World', price: 10, unit: 'رزمة' },
+      { id: 'prd-6', name: 'علبة أقلام مكتبية (Pens Pack)', category: 'القرطاسية', supplier: 'Stationery World', price: 3, unit: 'علبة' }
+    ];
+
+    const iotSteps = [
+      'قيد التجهيز',
+      'في الطريق',
+      'خارج للتوصيل',
+      'تم التسليم'
+    ];
+
+    let appState = {
+      cart: [],
+      orders: [
+        {
+          id: 'ORD-101',
+          beneficiary: 'جمعية أميرة الخيرية',
+          origin: 'طلب مباشر من الكتالوج',
+          items: [
+            { name: 'حاسب محمول للأعمال (Laptop)', qty: 2, price: 1500, supplier: 'Tech Innovators' },
+            { name: 'ورق طباعة A4 (Printer Paper)', qty: 10, price: 10, supplier: 'Stationery World' }
+          ],
+          total: 3100,
+          status: 'shipping',
+          iotIndex: 1
+        }
+      ],
+      latestAgentOffer: null
+    };
+
+    const agentScenarios = {
+      tourism: {
+        prompt: 'تجهيز مكتب سياحي متكامل لاستقبال العملاء وإصدار الحجوزات',
+        title: 'عقد ذكي: تجهيز مكتب سياحي متكامل',
+        beneficiary: 'وكالة آفاق السياحة والسفر',
+        timeSaved: 'تم الإنجاز في 4.1 ثانية • توفير 94% من الوقت',
+        carrier: 'Saudi FastShip Ltd (شاحنة مؤمنة)',
+        items: [
+          { id: 'prd-1', qty: 3, note: 'أجهزة محمولة لأنظمة الحجز' },
+          { id: 'prd-4', qty: 3, note: 'مكاتب استقبال وخدمة عملاء' },
+          { id: 'prd-3', qty: 6, note: 'كراسي مريحة للموظفين والزوار' },
+          { id: 'prd-2', qty: 3, note: 'سماعات احترافية لمركز الاتصال' },
+          { id: 'prd-5', qty: 10, note: 'ورق طباعة التذاكر والعقود' }
+        ]
+      },
+      charity: {
+        prompt: 'توريد أجهزة تقنية ومستلزمات تشغيلية لجمعية خيرية',
+        title: 'عقد ذكي: التجهيز التقني لجمعية أميرة الخيرية',
+        beneficiary: 'جمعية أميرة الخيرية',
+        timeSaved: 'تم الإنجاز في 3.7 ثانية • توفير 95% من الوقت',
+        carrier: 'Saudi FastShip Ltd (التوصيل المؤسسي)',
+        items: [
+          { id: 'prd-1', qty: 4, note: 'أجهزة محمولة لإدارة بيانات المستفيدين' },
+          { id: 'prd-4', qty: 2, note: 'مكاتب إدارية لفريق المبادرات' },
+          { id: 'prd-3', qty: 4, note: 'كراسي مكتبية مريحة' },
+          { id: 'prd-5', qty: 20, note: 'ورق طباعة الاستمارات والتقارير' },
+          { id: 'prd-6', qty: 10, note: 'أقلام للتسجيل الميداني' }
+        ]
+      },
+      riyadhStartup: {
+        prompt: 'تأثيث مقر شركة ناشئة في الرياض لـ 8 موظفين بميزانية متوازنة',
+        title: 'عقد ذكي: تأثيث مقر شركة ناشئة — الرياض',
+        beneficiary: 'شركة مسار التقنية الناشئة (الرياض)',
+        timeSaved: 'تم الإنجاز في 4.4 ثانية • توفير 93% من الوقت',
+        carrier: 'Saudi FastShip Ltd (النقل السريع — الرياض)',
+        items: [
+          { id: 'prd-1', qty: 8, note: 'حاسب محمول لكل عضو في الفريق' },
+          { id: 'prd-4', qty: 8, note: 'محطات عمل مكتبية متكاملة' },
+          { id: 'prd-3', qty: 8, note: 'كراسي صحية لساعات العمل' },
+          { id: 'prd-2', qty: 5, note: 'سماعات للاجتماعات الرقمية' }
+        ]
+      }
+    };
+
+    let isAgentRunning = false;
+
+    function loadScenario(key) {
+      const sc = agentScenarios[key];
+      document.getElementById('agent-request-input').value = sc.prompt;
+      renderUnifiedOfferPreview(sc);
+      showToast('تم تحميل السيناريو — اضغط "تشغيل الوكلاء للربط الفوري"', false);
+    }
+
+    function executeMultiAgentWorkflow() {
+      if (isAgentRunning) return;
+      const inputVal = document.getElementById('agent-request-input').value.trim();
+
+      let selectedScenario = agentScenarios.tourism;
+      if (inputVal.includes('خيرية') || inputVal.includes('جمعية')) {
+        selectedScenario = agentScenarios.charity;
+      } else if (inputVal.includes('الرياض') || inputVal.includes('ناشئة') || inputVal.includes('موظف')) {
+        selectedScenario = agentScenarios.riyadhStartup;
+      } else if (inputVal.length > 0 && !inputVal.includes('سياحي')) {
+        selectedScenario = {
+          ...agentScenarios.tourism,
+          prompt: inputVal,
+          title: 'عقد ذكي مخصص بناءً على طلبك',
+          beneficiary: 'منشأة مستفيدة (طلب مخصص)'
+        };
+      } else if (!inputVal) {
+        document.getElementById('agent-request-input').value = selectedScenario.prompt;
+      }
+
+      isAgentRunning = true;
+      aiCoreHyperSpeed = true;
+      document.getElementById('core-state-label').textContent = 'جاري التفاوض الذكي...';
+      document.getElementById('core-state-label').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/20 text-amberwarm font-bold';
+
+      const btn = document.getElementById('run-agents-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const timerBadge = document.getElementById('agent-timer-badge');
+      timerBadge.textContent = 'جاري تشغيل الوكلاء الأربعة...';
+      timerBadge.className = 'text-[11px] px-3 py-1 rounded-full bg-amberwarm/15 text-amberwarm font-semibold';
+
+      const logContainer = document.getElementById('agent-execution-log');
+      const offerContainer = document.getElementById('agent-unified-offer');
+      logContainer.innerHTML = '';
+      offerContainer.innerHTML = `
+        <div class="py-8 text-center space-y-2.5 text-xs text-silver">
+          <div class="w-7 h-7 mx-auto rounded-full border-2 border-amberwarm border-t-transparent animate-spin"></div>
+          <p class="text-white font-semibold">الوكلاء الأربعة يتفاوضون الآن مع الموردين ويجدولون الشاحنة...</p>
+        </div>
+      `;
+
+      const steps = [
+        {
+          tag: 'الوكيل الأول • تحليل الاحتياج',
+          msg: `تم تحليل الطلب واستخراج ${selectedScenario.items.length} بنود فنية مطابقة لطبيعة النشاط.`
+        },
+        {
+          tag: 'الوكيل الثاني • المطابقة والتفاوض',
+          msg: 'تم مسح الموردين (Tech Innovators, Elite Furniture) وتأمين أسعار الجملة الفورية.'
+        },
+        {
+          tag: 'الوكيل الثالث • جدولة الشاحنات',
+          msg: `تم الربط التلقائي مع ${selectedScenario.carrier} وتحديد أسرع مسار.`
+        },
+        {
+          tag: 'الوكيل الرابع • المراقبة الذكية',
+          msg: 'تم تفعيل قناة مراقبة IoT وتأمين العقد الذكي الجاهز للاعتماد.'
+        }
+      ];
+
+      steps.forEach((st, idx) => {
+        setTimeout(() => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] text-xs flex items-start justify-between gap-3';
+          row.innerHTML = `
+            <div>
+              <span class="text-[11px] font-bold text-amberwarm block">${st.tag}</span>
+              <span class="text-white mt-0.5 block">${st.msg}</span>
+            </div>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white font-bold shrink-0">تم</span>
+          `;
+          logContainer.appendChild(row);
+
+          if (idx === steps.length - 1) {
+            setTimeout(() => {
+              renderUnifiedOfferPreview(selectedScenario);
+              timerBadge.textContent = 'اكتمل في 4.1 ثانية';
+              timerBadge.className = 'text-[11px] px-3 py-1 rounded-full bg-white text-slate-950 font-bold';
+              isAgentRunning = false;
+              aiCoreHyperSpeed = false;
+              document.getElementById('core-state-label').textContent = 'العقد جاهز للاعتماد';
+              document.getElementById('core-state-label').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold';
+              btn.disabled = false;
+              btn.classList.remove('opacity-60');
+              showToast('أنجز الوكلاء الأربعة المطابقة وجدولة الشحن بنجاح!', true);
+            }, 340);
+          }
+        }, (idx + 1) * 440);
+      });
+    }
+
+    function renderUnifiedOfferPreview(scenario) {
+      let total = 0;
+      const resolvedItems = scenario.items.map(entry => {
+        const prod = catalogData.find(p => p.id === entry.id);
+        const subtotal = prod.price * entry.qty;
+        total += subtotal;
+        return { ...prod, qty: entry.qty, subtotal, note: entry.note };
+      });
+
+      appState.latestAgentOffer = {
+        title: scenario.title,
+        beneficiary: scenario.beneficiary,
+        items: resolvedItems,
+        total
+      };
+
+      const logContainer = document.getElementById('agent-execution-log');
+      if (logContainer.children.length === 0) {
+        logContainer.innerHTML = `
+          <div class="p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] text-xs text-silver">
+            اضغط على <strong class="text-white">"تشغيل الوكلاء للربط الفوري"</strong> لمشاهدة تفاعل الوكلاء الأربعة وتوليد العقد الذكي.
+          </div>
+        `;
+      }
+
+      document.getElementById('agent-unified-offer').innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-white/10">
+          <div>
+            <span class="text-xs font-semibold text-amberwarm">${scenario.timeSaved}</span>
+            <h4 class="font-display text-base sm:text-lg font-bold text-white mt-0.5">${scenario.title}</h4>
+          </div>
+          <div class="text-left">
+            <span class="text-[11px] text-muted block">إجمالي العقد</span>
+            <span class="font-display text-lg font-extrabold text-white">${total.toLocaleString()} ريال</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
+          ${resolvedItems.map(item => `
+            <div class="p-3 rounded-xl border border-white/[0.07] bg-obsidian/70 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="font-bold text-white">${item.name} <span class="text-amberwarm">(×${item.qty})</span></p>
+                <span class="text-[11px] text-silver">المورد: <strong class="text-white">${item.supplier}</strong> • ${item.note}</span>
+              </div>
+              <span class="font-bold text-white shrink-0">${item.subtotal.toLocaleString()} ريال</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-silver">الناقل المعيّن: <strong class="text-white">${scenario.carrier}</strong></span>
+          <button onclick="approveAndSendAgentOrder()" class="px-5 py-2.5 rounded-full bg-white hover:bg-amberwarm text-slate-950 font-bold text-xs transition-colors shadow-md">
+            اعتماد العقد وإرساله للمورد
+          </button>
+        </div>
+      `;
+    }
+
+    function approveAndSendAgentOrder() {
+      if (!appState.latestAgentOffer) return;
+      const newId = `ORD-10${appState.orders.length + 1}`;
+      appState.orders.unshift({
+        id: newId,
+        beneficiary: appState.latestAgentOffer.beneficiary,
+        origin: appState.latestAgentOffer.title,
+        items: appState.latestAgentOffer.items.map(i => ({
+          name: i.name,
+          qty: i.qty,
+          price: i.price,
+          supplier: i.supplier
+        })),
+        total: appState.latestAgentOffer.total,
+        status: 'pending_supplier',
+        iotIndex: 0
+      });
+
+      refreshAllSimulatorUI();
+      showToast(`تم اعتماد العقد ${newId} وإرساله إلى لوحة تحكم الموردين!`, true);
+      switchSimTab('supplier');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. TAB SWITCHING, CATALOG, SUPPLIER & SHIPPING TELEMETRY
+    // -----------------------------------------------------------------------
+    function switchSimTab(tabKey) {
+      document.querySelectorAll('.sim-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`sim-panel-${tabKey}`).classList.remove('hidden');
+
+      document.querySelectorAll('.sim-tab-btn').forEach(btn => {
+        btn.className = 'sim-tab-btn px-4 py-2.5 rounded-full text-xs font-medium flex items-center gap-2 bg-white/[0.05] border border-white/10 text-silver hover:text-white transition-all';
+      });
+      document.getElementById(`sim-tab-${tabKey}`).className =
+        'sim-tab-btn px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 bg-white text-slate-950 transition-all shadow-md';
+
+      refreshAllSimulatorUI();
+    }
+
+    let currentCatFilter = 'all';
+    function filterProducts(cat) {
+      currentCatFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.cat === cat
+          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950'
+          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs bg-white/[0.05] border border-white/10 text-silver hover:text-white';
+      });
+      renderCatalogGrid();
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('products-grid');
+      const list = currentCatFilter === 'all' ? catalogData : catalogData.filter(p => p.category === currentCatFilter);
+      grid.innerHTML = list.map(p => `
+        <div class="bento-subcard p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-silver">${p.category}</span>
+              <span class="text-[11px] font-semibold text-amberwarm">${p.supplier}</span>
+            </div>
+            <h4 class="font-display text-sm sm:text-base font-bold text-white mt-2.5">${p.name}</h4>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/[0.07]">
+            <div>
+              <span class="font-display text-sm font-bold text-white">${p.price.toLocaleString()} ريال</span>
+              <span class="text-[11px] text-muted">/ ${p.unit}</span>
+            </div>
+            <button onclick="addProductToCart('${p.id}')" class="px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white hover:text-slate-950 text-white text-xs font-bold transition-colors">
+              + أضف للسلة
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addProductToCart(prodId) {
+      const found = appState.cart.find(c => c.id === prodId);
+      if (found) found.qty += 1;
+      else {
+        const item = catalogData.find(p => p.id === prodId);
+        appState.cart.push({ ...item, qty: 1 });
+      }
+      refreshAllSimulatorUI();
+      showToast('تمت إضافة المنتج إلى سلة الجهة المستفيدة', false);
+    }
+
+    function removeProductFromCart(prodId) {
+      appState.cart = appState.cart.filter(c => c.id !== prodId);
+      refreshAllSimulatorUI();
+    }
+
+    function submitManualCartOrder() {
+      if (appState.cart.length === 0) {
+        showToast('السلة فارغة! أضف منتجات من الكتالوج أولاً.', true);
+        return;
+      }
+      const total = appState.cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const newId = `ORD-10${appState.orders.length + 1}`;
+      appState.orders.unshift({
+        id: newId,
+        beneficiary: 'جمعية أميرة الخيرية',
+        origin: 'طلب مباشر من بوابة المستفيد',
+        items: appState.cart.map(i => ({ name: i.name, qty: i.qty, price: i.price, supplier: i.supplier })),
+        total,
+        status: 'pending_supplier',
+        iotIndex: 0
+      });
+      appState.cart = [];
+      refreshAllSimulatorUI();
+      showToast(`تم إرسال الطلب ${newId} إلى لوحة تحكم الموردين!`, true);
+      switchSimTab('supplier');
+    }
+
+    function supplierApproveAndShip(orderId) {
+      const ord = appState.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = 'shipping';
+      ord.iotIndex = 1;
+      boostWireframeTruckSpeed(true);
+      setTimeout(() => boostWireframeTruckSpeed(false), 6000);
+      refreshAllSimulatorUI();
+      showToast(`تم اعتماد وتجهيز الطلب ${orderId} وإطلاقه مع شاحنات Saudi FastShip Ltd!`, true);
+    }
+
+    function advanceIotShipment(orderId) {
+      const ord = appState.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      if (ord.iotIndex < iotSteps.length - 1) {
+        ord.iotIndex += 1;
+        boostWireframeTruckSpeed(true);
+        setTimeout(() => boostWireframeTruckSpeed(false), 4500);
+
+        if (ord.iotIndex === iotSteps.length - 1) {
+          ord.status = 'delivered';
+          showToast(`تم تسليم الشحنة ${orderId} بنجاح وتوثيق الاستلام!`, true);
+        } else {
+          showToast(`تحديث التتبع للشحنة ${orderId}: ${iotSteps[ord.iotIndex]}`, false);
+        }
+        refreshAllSimulatorUI();
+      }
+    }
+
+    function refreshAllSimulatorUI() {
+      const totalOrders = appState.orders.length;
+      const pendingSupplier = appState.orders.filter(o => o.status === 'pending_supplier');
+      const activeShipping = appState.orders.filter(o => o.status === 'shipping');
+      const deliveredOrders = appState.orders.filter(o => o.status === 'delivered');
+      const cartQty = appState.cart.reduce((s, i) => s + i.qty, 0);
+
+      document.getElementById('kpi-total-orders').textContent = totalOrders;
+      document.getElementById('kpi-active-orders').textContent = pendingSupplier.length + activeShipping.length;
+      document.getElementById('kpi-delivered-orders').textContent = deliveredOrders.length;
+
+      document.getElementById('badge-cart-items').textContent = cartQty;
+      document.getElementById('badge-supplier-orders').textContent = pendingSupplier.length;
+      document.getElementById('badge-shipping-orders').textContent = activeShipping.length;
+
+      const supplierRevenue = appState.orders
+        .filter(o => o.status !== 'pending_supplier')
+        .reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('sup-kpi-products').textContent = catalogData.length;
+      document.getElementById('sup-kpi-orders').textContent = pendingSupplier.length;
+      document.getElementById('sup-kpi-revenue').textContent = `${supplierRevenue.toLocaleString()} ريال`;
+
+      renderCatalogGrid();
+
+      // Beneficiary Cart
+      const cartList = document.getElementById('beneficiary-cart-list');
+      const cartTotalEl = document.getElementById('beneficiary-cart-total');
+      if (appState.cart.length === 0) {
+        cartList.innerHTML = `<p class="text-xs text-muted text-center py-4">السلة فارغة. أضف منتجات من الكتالوج أو استخدم الوكلاء.</p>`;
+        cartTotalEl.textContent = '0 ريال';
+      } else {
+        let cTotal = 0;
+        cartList.innerHTML = appState.cart.map(c => {
+          const sub = c.price * c.qty;
+          cTotal += sub;
+          return `
+            <div class="p-3 rounded-xl border border-white/10 bg-obsidian/70 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="font-bold text-white">${c.name}</p>
+                <span class="text-[11px] text-silver">${c.qty} × ${c.price.toLocaleString()} ريال</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white">${sub.toLocaleString()}</span>
+                <button onclick="removeProductFromCart('${c.id}')" class="w-6 h-6 rounded-full bg-white/10 text-silver hover:text-white flex items-center justify-center">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        cartTotalEl.textContent = `${cTotal.toLocaleString()} ريال`;
+      }
+
+      // Beneficiary Orders Feed
+      document.getElementById('beneficiary-orders-feed').innerHTML = appState.orders.map(o => {
+        const label = o.status === 'pending_supplier' ? 'بانتظار قبول المورد' : iotSteps[o.iotIndex];
+        return `
+          <div class="p-3.5 rounded-xl border border-white/10 bg-obsidian/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">طلب #${o.id}</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm font-semibold">${label}</span>
+            </div>
+            <p class="text-[11px] text-silver">${o.origin} • <strong class="text-white">${o.total.toLocaleString()} ريال</strong></p>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${iotSteps.map((st, idx) => {
+                const active = o.status !== 'pending_supplier' && idx <= o.iotIndex;
+                return `<div class="h-1.5 rounded-full ${active ? 'bg-amberwarm' : 'bg-white/10'}" title="${st}"></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Supplier Queue
+      const supGrid = document.getElementById('supplier-queue-grid');
+      if (pendingSupplier.length === 0) {
+        supGrid.innerHTML = `
+          <div class="md:col-span-2 bento-subcard p-8 text-center space-y-1.5">
+            <p class="text-sm font-bold text-white">لا توجد عقود جديدة بانتظار التجهيز حالياً</p>
+            <p class="text-xs text-silver">يمكنك توليد عقد ذكي جديد خلال ثوانٍ من "غرفة عمليات الوكلاء".</p>
+          </div>
+        `;
+      } else {
+        supGrid.innerHTML = pendingSupplier.map(o => `
+          <div class="bento-subcard p-5 flex flex-col justify-between gap-4 border-amberwarm/25">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+                <div>
+                  <span class="text-xs font-semibold text-amberwarm">طلب #${o.id}</span>
+                  <h4 class="font-display text-base font-bold text-white">${o.beneficiary}</h4>
+                </div>
+                <span class="text-[11px] px-3 py-1 rounded-full bg-amberwarm text-slate-950 font-bold">عقد جديد</span>
+              </div>
+              <div class="space-y-1.5">
+                ${o.items.map(i => `
+                  <div class="flex justify-between text-xs text-silver">
+                    <span>${i.name} <strong class="text-white">(×${i.qty})</strong></span>
+                    <span class="text-[11px] text-muted">${i.supplier}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="font-display text-base font-bold text-white">${o.total.toLocaleString()} ريال</span>
+              <button onclick="supplierApproveAndShip('${o.id}')" class="px-4 py-2 rounded-full bg-white hover:bg-amberwarm text-slate-950 text-xs font-bold transition-colors">
+                اعتماد وتجهيز للشحن
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Shipping & IoT Telemetry Grid
+      const shipList = appState.orders.filter(o => o.status === 'shipping' || o.status === 'delivered');
+      document.getElementById('shipping-fleet-grid').innerHTML = shipList.map(o => {
+        const done = o.status === 'delivered';
+        const stepLabel = iotSteps[o.iotIndex];
+        const progressPercent = Math.round(((o.iotIndex + 1) / iotSteps.length) * 100);
+        const lat = (24.71 + o.iotIndex * 0.04).toFixed(4);
+        const lng = (46.67 + o.iotIndex * 0.05).toFixed(4);
+
+        return `
+          <div class="bento-subcard p-5 flex flex-col justify-between gap-4 border-white/15">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-semibold text-amberwarm">شحنة #${o.id} • الموقع: ${lat}°, ${lng}°</span>
+                  <h4 class="font-display text-base font-bold text-white mt-0.5">${o.beneficiary}</h4>
+                </div>
+                <span class="text-[11px] px-3 py-1 rounded-full font-semibold ${done ? 'bg-white/15 text-white' : 'bg-amberwarm/15 text-amberwarm'}">
+                  ${stepLabel}
+                </span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="space-y-1.5 pt-1">
+                <div class="flex justify-between text-xs text-silver">
+                  <span>نسبة إنجاز المسار</span>
+                  <span class="font-bold text-white">${progressPercent}%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full bg-amberwarm transition-all duration-500" style="width: ${progressPercent}%"></div>
+                </div>
+              </div>
+
+              <!-- 4-Step Labels -->
+              <div class="grid grid-cols-4 gap-1 pt-1">
+                ${iotSteps.map((st, idx) => `
+                  <span class="text-center text-[11px] ${idx <= o.iotIndex ? 'text-white font-bold' : 'text-muted'}">${st}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="text-xs text-silver">قيمة الشحنة: <strong class="text-white">${o.total.toLocaleString()} ريال</strong></span>
+              ${done
+                ? `<span class="text-xs font-bold text-white px-3 py-1 rounded-full bg-white/10">تم التسليم بنجاح ✓</span>`
+                : `<button onclick="advanceIotShipment('${o.id}')" class="px-4 py-2 rounded-full bg-white hover:bg-amberwarm text-slate-950 text-xs font-bold transition-colors">
+                    تحديث المرحلة التالية
+                  </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetSimulatorData() {
+      appState = {
+        cart: [],
+        orders: [
+          {
+            id: 'ORD-101',
+            beneficiary: 'جمعية أميرة الخيرية',
+            origin: 'طلب مباشر من الكتالوج',
+            items: [
+              { name: 'حاسب محمول للأعمال (Laptop)', qty: 2, price: 1500, supplier: 'Tech Innovators' },
+              { name: 'ورق طباعة A4 (Printer Paper)', qty: 10, price: 10, supplier: 'Stationery World' }
+            ],
+            total: 3100,
+            status: 'shipping',
+            iotIndex: 1
+          }
+        ],
+        latestAgentOffer: null
+      };
+      document.getElementById('agent-execution-log').innerHTML = '';
+      document.getElementById('agent-timer-badge').textContent = 'بانتظار التشغيل';
+      document.getElementById('agent-timer-badge').className = 'text-[11px] px-3 py-1 rounded-full bg-white/[0.06] text-silver';
+      loadScenario('tourism');
+      switchSimTab('orchestrator');
+      showToast('تمت إعادة ضبط المحاكي إلى الحالة الافتراضية', false);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. INITIALIZE ALL INTERACTIVE MODULES ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initNeuralMeshCanvas();
+      initAiCoreCanvas();
+      inspectTruckNode('cargo');
+      selectAgentCard(1);
+      loadScenario('tourism');
+      refreshAllSimulatorUI();
+    });
+  </script>
+</body>
+</html>
