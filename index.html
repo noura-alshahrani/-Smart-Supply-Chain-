@@ -484,8 +484,8 @@
           <button onclick="toggleEvolutionEra('both')" id="era-btn-both" class="era-btn text-xs px-4 py-2 rounded-full bg-white text-slate-950 font-bold transition-all">
             عرض المرحلتين
           </button>
-          <button onclick="toggleEvolutionEra('2024')" id="era-btn-2024" class="era-btn text-xs px-4 py-2 rounded-full text-silver hover:text-white transition-all">
-            البداية (2024)
+          <button onclick="toggleEvolutionEra('2025')" id="era-btn-2025" class="era-btn text-xs px-4 py-2 rounded-full text-silver hover:text-white transition-all">
+            البداية (2025)
           </button>
           <button onclick="toggleEvolutionEra('2026')" id="era-btn-2026" class="era-btn text-xs px-4 py-2 rounded-full text-silver hover:text-white transition-all">
             التطوير بالوكلاء (2026)
@@ -496,11 +496,11 @@
       <!-- Two-Stage Modern Glass Bento Cards -->
       <div class="mt-10 grid lg:grid-cols-2 gap-6 reveal">
         
-        <!-- STAGE 1: 2024 GRADUATION PROJECT -->
-        <div id="era-card-2024" class="bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <!-- STAGE 1: 2025 GRADUATION PROJECT -->
+        <div id="era-card-2025" class="bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
-              <span class="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/[0.07] border border-white/15 text-silver">المرحلة الأولى • 2024</span>
+              <span class="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/[0.07] border border-white/15 text-silver">المرحلة الأولى • 2025</span>
               <span class="text-xs text-muted">جامعة بيشة • مشروع التخرج</span>
             </div>
 
@@ -1525,7 +1525,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. EVOLUTION ERA FILTER (2024 vs 2026)
+    // 5. EVOLUTION ERA FILTER (2025 vs 2026)
     // -----------------------------------------------------------------------
     function toggleEvolutionEra(mode) {
       document.querySelectorAll('.era-btn').forEach(btn => {
@@ -1534,7 +1534,7 @@
       document.getElementById(`era-btn-${mode}`).className =
         'era-btn text-xs px-4 py-2 rounded-full bg-white text-slate-950 font-bold transition-all';
 
-      const c24 = document.getElementById('era-card-2024');
+      const c24 = document.getElementById('era-card-2025');
       const c26 = document.getElementById('era-card-2026');
 
       if (mode === 'both') {
