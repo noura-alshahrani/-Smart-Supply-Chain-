@@ -3,11 +3,14 @@
 # 🌐 منصة سلسلة الإمداد الذكية | Smart Supply Chain
 **منظومة ربط لوجستي وتجاري مدعومة بوكلاء الذكاء الاصطناعي (Autonomous Multi-Agent System)**
 
-<img IMG.JPG />
+<br/>
+
+<!-- ضع صورة المشروع في نفس المجلد باسم IMG.JPG أو استبدل المسار باسم صورتك -->
+<img src="IMG.JPG" alt="واجهة منصة سلسلة الإمداد الذكية" width="100%" style="max-width: 900px; border-radius: 16px;" />
 
 <br/><br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-جرّب_المحاكي_التفاعلي-38BDF8?style=for-the-badge)]([ضع_رابط_الموقع_المنشور_هن](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)ا)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-جرّب_المحاكي_التفاعلي-38BDF8?style=for-the-badge)](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)
 [![Origin](https://img.shields.io/badge/💡_2025-فكرة_مشروع_التخرج-0F172A?style=for-the-badge)](#)
 [![AI Upgrade](https://img.shields.io/badge/🤖_2026-تطوير_الوكلاء_والشاحنة_الذكية-0284C7?style=for-the-badge)](#)
 
@@ -39,7 +42,8 @@
 ---
 
 ### 🔗 التجربة الحية (Live Demo)
-👉 **[اضغط هنا لتشغيل المحاكي التفاعلي](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)
+👉 **[اضغط هنا لتشغيل المحاكي التفاعلي](https://noura-alshahrani.github.io/-Smart-Supply-Chain-/)**
+
 ---
 
 <div align="center">
