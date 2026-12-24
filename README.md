@@ -3,7 +3,7 @@
 # 🌐 منصة سلسلة الإمداد الذكية | Smart Supply Chain
 **منظومة ربط لوجستي وتجاري مدعومة بوكلاء الذكاء الاصطناعي (Autonomous Multi-Agent System)**
 
-<img src="./hero-trust.jpeg" alt="Smart Supply Chain - AI & Logistics Trust" width="100%" style="max-width: 680px; border-radius: 16px;" />
+<img IMG.JPG />
 
 <br/><br/>
 
