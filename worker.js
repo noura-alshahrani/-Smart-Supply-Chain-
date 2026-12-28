@@ -75,10 +75,11 @@ const RESPONSE_SCHEMA = {
 const OUT_OF_SCOPE_MESSAGE = 'عذراً، هذا المحاكي مخصص لسيناريوهات سلاسل الإمداد والمشتريات وتجهيز أو تزويد المنشآت فقط.';
 
 function allowedOrigins(env) {
-  return (env.ALLOWED_ORIGINS || 'https://noura-alshahrani.github.io')
+  const configuredOrigins = (env.ALLOWED_ORIGINS || '')
     .split(',')
     .map(origin => origin.trim())
     .filter(Boolean);
+  return [...new Set(['https://noura-alshahrani.github.io', ...configuredOrigins])];
 }
 
 function jsonResponse(body, status, origin) {
@@ -197,8 +198,9 @@ export default {
       return jsonResponse({ error: 'Prompt must contain between 1 and 4000 characters.' }, 400, corsOrigin);
     }
 
+    let geminiResponse;
     try {
-      const geminiResponse = await fetch(
+      geminiResponse = await fetch(
         'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
         {
           method: 'POST',
@@ -217,25 +219,42 @@ export default {
           })
         }
       );
+    } catch {
+      return jsonResponse({ error: 'Unable to connect to the Gemini service. Please try again.' }, 502, corsOrigin);
+    }
 
-      if (!geminiResponse.ok) {
-        const status = geminiResponse.status === 429 ? 429 : 502;
-        return jsonResponse({
-          error: status === 429
-            ? 'The Gemini service is rate limited. Please try again shortly.'
-            : 'The Gemini service could not complete the request.'
-        }, status, corsOrigin);
+    if (!geminiResponse.ok) {
+      let upstreamError = '';
+      try {
+        const payload = await geminiResponse.json();
+        upstreamError = typeof payload?.error?.message === 'string' ? payload.error.message : '';
+      } catch {
+        // Use the status-based message below when the upstream error body is not JSON.
       }
+      const status = geminiResponse.status === 429 ? 429 : 502;
+      return jsonResponse({
+        error: upstreamError || (status === 429
+          ? 'The Gemini service is rate limited. Please try again shortly.'
+          : `The Gemini service request failed with status ${geminiResponse.status}.`)
+      }, status, corsOrigin);
+    }
 
-      const payload = await geminiResponse.json();
-      const generatedText = payload?.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || '')
-        .join('')
-        .trim();
-      if (!generatedText) {
-        return jsonResponse({ error: 'The Gemini service returned an empty response.' }, 502, corsOrigin);
-      }
+    let payload;
+    try {
+      payload = await geminiResponse.json();
+    } catch {
+      return jsonResponse({ error: 'The Gemini service returned invalid JSON.' }, 502, corsOrigin);
+    }
 
+    const generatedText = payload?.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || '')
+      .join('')
+      .trim();
+    if (!generatedText) {
+      return jsonResponse({ error: 'The Gemini service returned an empty response.' }, 502, corsOrigin);
+    }
+
+    try {
       const result = normalizeResult(JSON.parse(generatedText));
       return jsonResponse(result, 200, corsOrigin);
     } catch {

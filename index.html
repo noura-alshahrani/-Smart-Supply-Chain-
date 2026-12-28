@@ -1742,11 +1742,7 @@
           showToast('اكتمل تحليل الاحتياج وعروض الموردين.', true);
         })
         .catch(error => {
-          const message = error.status === 429
-            ? 'وصلت الخدمة إلى حد الطلبات الحالي. يرجى المحاولة بعد قليل.'
-            : error.status === 400
-              ? 'الطلب غير صالح أو يتجاوز الحد المسموح. اختصر الوصف وحاول مرة أخرى.'
-            : 'تعذر إكمال المحاكاة الآن. تحقق من اتصالك وحاول مرة أخرى.';
+          const message = error.message || 'تعذر إكمال المحاكاة الآن. تحقق من اتصالك وحاول مرة أخرى.';
           timerBadge.textContent = 'تعذر إكمال الطلب';
           timerBadge.className = 'text-[11px] px-3 py-1 rounded-full bg-red-500/15 text-red-300';
           offerContainer.innerHTML = `<p class="text-sm text-red-200" role="alert">${escapeHTML(message)}</p>`;
