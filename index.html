@@ -1001,15 +1001,15 @@
                   <div>
                     <span class="text-xs font-bold text-amberwarm block mb-2.5">اختر سيناريو توريد جاهز للتجربة:</span>
                     <div class="space-y-2">
-                      <button onclick="loadScenario('tourism')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
+                      <button onclick="usePromptExample('تجهيز مكتب سياحي متكامل لاستقبال العملاء وإصدار الحجوزات')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
                         <span>تجهيز مكتب سياحي متكامل</span>
                         <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amberwarm/15 text-amberwarm">سيناريو 1</span>
                       </button>
-                      <button onclick="loadScenario('charity')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
+                      <button onclick="usePromptExample('توريد أجهزة تقنية ومستلزمات تشغيلية لجمعية خيرية')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
                         <span>توريد أجهزة تقنية لجمعية خيرية</span>
                         <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">سيناريو 2</span>
                       </button>
-                      <button onclick="loadScenario('riyadhStartup')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
+                      <button onclick="usePromptExample('تأثيث مقر شركة ناشئة في الرياض لـ 8 موظفين بميزانية متوازنة')" class="w-full text-right p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-xs text-white flex items-center justify-between transition-all">
                         <span>تأثيث مقر شركة ناشئة في الرياض</span>
                         <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.07] text-silver">سيناريو 3</span>
                       </button>
@@ -1658,77 +1658,34 @@
       latestAgentOffer: null
     };
 
-    const agentScenarios = {
-      tourism: {
-        prompt: 'تجهيز مكتب سياحي متكامل لاستقبال العملاء وإصدار الحجوزات',
-        title: 'عقد ذكي: تجهيز مكتب سياحي متكامل',
-        beneficiary: 'وكالة آفاق السياحة والسفر',
-        timeSaved: 'تم الإنجاز في 4.1 ثانية • توفير 94% من الوقت',
-        carrier: 'Saudi FastShip Ltd (شاحنة مؤمنة)',
-        items: [
-          { id: 'prd-1', qty: 3, note: 'أجهزة محمولة لأنظمة الحجز' },
-          { id: 'prd-4', qty: 3, note: 'مكاتب استقبال وخدمة عملاء' },
-          { id: 'prd-3', qty: 6, note: 'كراسي مريحة للموظفين والزوار' },
-          { id: 'prd-2', qty: 3, note: 'سماعات احترافية لمركز الاتصال' },
-          { id: 'prd-5', qty: 10, note: 'ورق طباعة التذاكر والعقود' }
-        ]
-      },
-      charity: {
-        prompt: 'توريد أجهزة تقنية ومستلزمات تشغيلية لجمعية خيرية',
-        title: 'عقد ذكي: التجهيز التقني لجمعية أميرة الخيرية',
-        beneficiary: 'جمعية أميرة الخيرية',
-        timeSaved: 'تم الإنجاز في 3.7 ثانية • توفير 95% من الوقت',
-        carrier: 'Saudi FastShip Ltd (التوصيل المؤسسي)',
-        items: [
-          { id: 'prd-1', qty: 4, note: 'أجهزة محمولة لإدارة بيانات المستفيدين' },
-          { id: 'prd-4', qty: 2, note: 'مكاتب إدارية لفريق المبادرات' },
-          { id: 'prd-3', qty: 4, note: 'كراسي مكتبية مريحة' },
-          { id: 'prd-5', qty: 20, note: 'ورق طباعة الاستمارات والتقارير' },
-          { id: 'prd-6', qty: 10, note: 'أقلام للتسجيل الميداني' }
-        ]
-      },
-      riyadhStartup: {
-        prompt: 'تأثيث مقر شركة ناشئة في الرياض لـ 8 موظفين بميزانية متوازنة',
-        title: 'عقد ذكي: تأثيث مقر شركة ناشئة — الرياض',
-        beneficiary: 'شركة مسار التقنية الناشئة (الرياض)',
-        timeSaved: 'تم الإنجاز في 4.4 ثانية • توفير 93% من الوقت',
-        carrier: 'Saudi FastShip Ltd (النقل السريع — الرياض)',
-        items: [
-          { id: 'prd-1', qty: 8, note: 'حاسب محمول لكل عضو في الفريق' },
-          { id: 'prd-4', qty: 8, note: 'محطات عمل مكتبية متكاملة' },
-          { id: 'prd-3', qty: 8, note: 'كراسي صحية لساعات العمل' },
-          { id: 'prd-2', qty: 5, note: 'سماعات للاجتماعات الرقمية' }
-        ]
-      }
-    };
-
+    const GEMINI_WORKER_URL = window.GEMINI_WORKER_URL || 'https://YOUR-CLOUDFLARE-WORKER.workers.dev';
     let isAgentRunning = false;
 
-    function loadScenario(key) {
-      const sc = agentScenarios[key];
-      document.getElementById('agent-request-input').value = sc.prompt;
-      renderUnifiedOfferPreview(sc);
-      showToast('تم تحميل السيناريو — اضغط "تشغيل الوكلاء للربط الفوري"', false);
+    function usePromptExample(prompt) {
+      document.getElementById('agent-request-input').value = prompt;
+      showToast('تم تحميل المثال — اضغط "تشغيل الوكلاء للربط الفوري"', false);
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
     }
 
     function executeMultiAgentWorkflow() {
       if (isAgentRunning) return;
       const inputVal = document.getElementById('agent-request-input').value.trim();
-
-      let selectedScenario = agentScenarios.tourism;
-      if (inputVal.includes('خيرية') || inputVal.includes('جمعية')) {
-        selectedScenario = agentScenarios.charity;
-      } else if (inputVal.includes('الرياض') || inputVal.includes('ناشئة') || inputVal.includes('موظف')) {
-        selectedScenario = agentScenarios.riyadhStartup;
-      } else if (inputVal.length > 0 && !inputVal.includes('سياحي')) {
-        selectedScenario = {
-          ...agentScenarios.tourism,
-          prompt: inputVal,
-          title: 'عقد ذكي مخصص بناءً على طلبك',
-          beneficiary: 'منشأة مستفيدة (طلب مخصص)'
-        };
-      } else if (!inputVal) {
-        document.getElementById('agent-request-input').value = selectedScenario.prompt;
+      if (!inputVal) {
+        showToast('يرجى كتابة احتياج التوريد أولاً.', false);
+        return;
+      }
+      if (GEMINI_WORKER_URL.includes('YOUR-CLOUDFLARE-WORKER')) {
+        showToast('يرجى ضبط رابط Cloudflare Worker قبل تشغيل المحاكي.', false);
+        return;
       }
 
       isAgentRunning = true;
@@ -1747,117 +1704,145 @@
       const logContainer = document.getElementById('agent-execution-log');
       const offerContainer = document.getElementById('agent-unified-offer');
       logContainer.innerHTML = '';
+      appState.latestAgentOffer = null;
       offerContainer.innerHTML = `
         <div class="py-8 text-center space-y-2.5 text-xs text-silver">
           <div class="w-7 h-7 mx-auto rounded-full border-2 border-amberwarm border-t-transparent animate-spin"></div>
-          <p class="text-white font-semibold">الوكلاء الأربعة يتفاوضون الآن مع الموردين ويجدولون الشاحنة...</p>
+          <p class="text-white font-semibold">جاري تحليل احتياجك والتفاوض مع الموردين عبر Gemini...</p>
         </div>
       `;
-
-      const steps = [
-        {
-          tag: 'الوكيل الأول • تحليل الاحتياج',
-          msg: `تم تحليل الطلب واستخراج ${selectedScenario.items.length} بنود فنية مطابقة لطبيعة النشاط.`
-        },
-        {
-          tag: 'الوكيل الثاني • المطابقة والتفاوض',
-          msg: 'تم مسح الموردين (Tech Innovators, Elite Furniture) وتأمين أسعار الجملة الفورية.'
-        },
-        {
-          tag: 'الوكيل الثالث • جدولة الشاحنات',
-          msg: `تم الربط التلقائي مع ${selectedScenario.carrier} وتحديد أسرع مسار.`
-        },
-        {
-          tag: 'الوكيل الرابع • المراقبة الذكية',
-          msg: 'تم تفعيل قناة مراقبة IoT وتأمين العقد الذكي الجاهز للاعتماد.'
-        }
-      ];
-
-      steps.forEach((st, idx) => {
-        setTimeout(() => {
-          const row = document.createElement('div');
-          row.className = 'p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] text-xs flex items-start justify-between gap-3';
-          row.innerHTML = `
-            <div>
-              <span class="text-[11px] font-bold text-amberwarm block">${st.tag}</span>
-              <span class="text-white mt-0.5 block">${st.msg}</span>
-            </div>
-            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white font-bold shrink-0">تم</span>
-          `;
-          logContainer.appendChild(row);
-
-          if (idx === steps.length - 1) {
-            setTimeout(() => {
-              renderUnifiedOfferPreview(selectedScenario);
-              timerBadge.textContent = 'اكتمل في 4.1 ثانية';
-              timerBadge.className = 'text-[11px] px-3 py-1 rounded-full bg-white text-slate-950 font-bold';
-              isAgentRunning = false;
-              aiCoreHyperSpeed = false;
-              document.getElementById('core-state-label').textContent = 'العقد جاهز للاعتماد';
-              document.getElementById('core-state-label').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold';
-              btn.disabled = false;
-              btn.classList.remove('opacity-60');
-              showToast('أنجز الوكلاء الأربعة المطابقة وجدولة الشحن بنجاح!', true);
-            }, 340);
+      fetch(GEMINI_WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: inputVal })
+      })
+        .then(async response => {
+          const result = await response.json().catch(() => null);
+          if (!response.ok) {
+            const error = new Error(result?.error || 'تعذر الاتصال بخدمة المحاكاة.');
+            error.status = response.status;
+            throw error;
           }
-        }, (idx + 1) * 440);
-      });
+          return result;
+        })
+        .then(result => {
+          if (!result || typeof result.in_scope !== 'boolean') {
+            throw new Error('استجابة غير صالحة من خدمة المحاكاة.');
+          }
+          renderGeminiResponse(result);
+          if (!result.in_scope) {
+            timerBadge.textContent = 'طلب خارج النطاق';
+            showToast(escapeHTML(result.message || 'هذا المحاكي مخصص لسيناريوهات سلاسل الإمداد والمشتريات فقط.'), false);
+            return;
+          }
+          timerBadge.textContent = 'اكتمل التحليل';
+          timerBadge.className = 'text-[11px] px-3 py-1 rounded-full bg-white text-slate-950 font-bold';
+          document.getElementById('core-state-label').textContent = 'اكتمل تحليل التوريد';
+          document.getElementById('core-state-label').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold';
+          showToast('اكتمل تحليل الاحتياج وعروض الموردين.', true);
+        })
+        .catch(error => {
+          const message = error.status === 429
+            ? 'وصلت الخدمة إلى حد الطلبات الحالي. يرجى المحاولة بعد قليل.'
+            : error.status === 400
+              ? 'الطلب غير صالح أو يتجاوز الحد المسموح. اختصر الوصف وحاول مرة أخرى.'
+            : 'تعذر إكمال المحاكاة الآن. تحقق من اتصالك وحاول مرة أخرى.';
+          timerBadge.textContent = 'تعذر إكمال الطلب';
+          timerBadge.className = 'text-[11px] px-3 py-1 rounded-full bg-red-500/15 text-red-300';
+          offerContainer.innerHTML = `<p class="text-sm text-red-200" role="alert">${escapeHTML(message)}</p>`;
+          logContainer.innerHTML = '';
+          appState.latestAgentOffer = null;
+          showToast(message, false);
+        })
+        .finally(() => {
+          isAgentRunning = false;
+          aiCoreHyperSpeed = false;
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          if (!appState.latestAgentOffer) {
+            document.getElementById('core-state-label').textContent = 'بانتظار طلب التوريد';
+            document.getElementById('core-state-label').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold';
+          }
+        });
     }
 
-    function renderUnifiedOfferPreview(scenario) {
-      let total = 0;
-      const resolvedItems = scenario.items.map(entry => {
-        const prod = catalogData.find(p => p.id === entry.id);
-        const subtotal = prod.price * entry.qty;
-        total += subtotal;
-        return { ...prod, qty: entry.qty, subtotal, note: entry.note };
-      });
+    function renderGeminiResponse(result) {
+      const logContainer = document.getElementById('agent-execution-log');
+      const offerContainer = document.getElementById('agent-unified-offer');
+      if (!result.in_scope) {
+        appState.latestAgentOffer = null;
+        offerContainer.innerHTML = `<p class="text-sm text-silver" role="status">${escapeHTML(result.message || 'هذا المحاكي مخصص لسيناريوهات سلاسل الإمداد والمشتريات فقط.')}</p>`;
+        return;
+      }
 
+      const suppliers = result.matching_suppliers || [];
+      const items = (result.extracted_items || []).map(item => {
+        const supplierMatches = suppliers.filter(match =>
+          String(match.item_name || '').toLocaleLowerCase() === String(item.name || '').toLocaleLowerCase()
+        ).sort((a, b) => (Number(a.unit_price) || 0) - (Number(b.unit_price) || 0));
+        const supplier = supplierMatches[0] || {};
+        const unitPrice = Number(supplier.unit_price) || 0;
+        return {
+          name: item.name,
+          qty: Number(item.quantity) || 0,
+          unit: item.unit || '',
+          price: unitPrice,
+          supplier: supplier.supplier_name || 'لم يتم تحديد مورد',
+          supplierOffers: supplierMatches.map(match =>
+            `${match.supplier_name || 'مورد'}: ${(Number(match.unit_price) || 0).toLocaleString()} ${match.currency || 'SAR'}${match.availability ? ` • ${match.availability}` : ''}`
+          ),
+          availability: supplier.availability || '',
+          delivery: supplier.delivery_estimate || ''
+        };
+      });
+      const pricing = result.dynamic_pricing || {};
+      const total = Number(pricing.total) || 0;
       appState.latestAgentOffer = {
-        title: scenario.title,
-        beneficiary: scenario.beneficiary,
-        items: resolvedItems,
+        title: `طلب توريد: ${result.business_type || 'احتياج منشأة'}`,
+        beneficiary: result.business_type || 'منشأة مستفيدة',
+        items,
         total
       };
 
-      const logContainer = document.getElementById('agent-execution-log');
-      if (logContainer.children.length === 0) {
-        logContainer.innerHTML = `
-          <div class="p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] text-xs text-silver">
-            اضغط على <strong class="text-white">"تشغيل الوكلاء للربط الفوري"</strong> لمشاهدة تفاعل الوكلاء الأربعة وتوليد العقد الذكي.
+      logContainer.innerHTML = (result.agent_negotiation_steps || []).map(step => `
+        <div class="p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] text-xs flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold text-amberwarm block">${escapeHTML(step.agent_name || 'وكيل التوريد')}</span>
+            <span class="text-white mt-0.5 block">${escapeHTML(step.action || '')} • ${escapeHTML(step.result || '')}</span>
           </div>
-        `;
-      }
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white font-bold shrink-0">تم</span>
+        </div>
+      `).join('');
 
-      document.getElementById('agent-unified-offer').innerHTML = `
+      offerContainer.innerHTML = `
         <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-white/10">
           <div>
-            <span class="text-xs font-semibold text-amberwarm">${scenario.timeSaved}</span>
-            <h4 class="font-display text-base sm:text-lg font-bold text-white mt-0.5">${scenario.title}</h4>
+            <span class="text-xs font-semibold text-amberwarm">${escapeHTML(pricing.summary || 'تقدير توضيحي للأسعار')}</span>
+            <h4 class="font-display text-base sm:text-lg font-bold text-white mt-0.5">${escapeHTML(`طلب توريد: ${result.business_type || 'احتياج منشأة'}`)}</h4>
           </div>
           <div class="text-left">
-            <span class="text-[11px] text-muted block">إجمالي العقد</span>
-            <span class="font-display text-lg font-extrabold text-white">${total.toLocaleString()} ريال</span>
+            <span class="text-[11px] text-muted block">إجمالي الطلب</span>
+            <span class="font-display text-lg font-extrabold text-white">${total.toLocaleString()} ${escapeHTML(pricing.currency || 'SAR')}</span>
           </div>
         </div>
 
         <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
-          ${resolvedItems.map(item => `
+          ${items.map(item => `
             <div class="p-3 rounded-xl border border-white/[0.07] bg-obsidian/70 flex items-center justify-between gap-2 text-xs">
               <div>
-                <p class="font-bold text-white">${item.name} <span class="text-amberwarm">(×${item.qty})</span></p>
-                <span class="text-[11px] text-silver">المورد: <strong class="text-white">${item.supplier}</strong> • ${item.note}</span>
+                <p class="font-bold text-white">${escapeHTML(item.name)} <span class="text-amberwarm">(×${item.qty} ${escapeHTML(item.unit)})</span></p>
+                <span class="text-[11px] text-silver">المورد: <strong class="text-white">${escapeHTML(item.supplierOffers.join(' • ') || item.supplier)}</strong>${item.delivery ? ` • ${escapeHTML(item.delivery)}` : ''}</span>
               </div>
-              <span class="font-bold text-white shrink-0">${item.subtotal.toLocaleString()} ريال</span>
+              <span class="font-bold text-white shrink-0">${(item.price * item.qty).toLocaleString()} ${escapeHTML(pricing.currency || 'SAR')}</span>
             </div>
           `).join('')}
         </div>
 
         <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs text-silver">الناقل المعيّن: <strong class="text-white">${scenario.carrier}</strong></span>
-          <button onclick="approveAndSendAgentOrder()" class="px-5 py-2.5 rounded-full bg-white hover:bg-amberwarm text-slate-950 font-bold text-xs transition-colors shadow-md">
+          <span class="text-xs text-silver">${escapeHTML(result.message || `قبل الخصم ${(Number(pricing.subtotal) || 0).toLocaleString()} • الخصم ${(Number(pricing.discount) || 0).toLocaleString()}`)}</span>
+          ${items.length ? `<button onclick="approveAndSendAgentOrder()" class="px-5 py-2.5 rounded-full bg-white hover:bg-amberwarm text-slate-950 font-bold text-xs transition-colors shadow-md">
             اعتماد العقد وإرساله للمورد
-          </button>
+          </button>` : ''}
         </div>
       `;
     }
@@ -1867,13 +1852,13 @@
       const newId = `ORD-10${appState.orders.length + 1}`;
       appState.orders.unshift({
         id: newId,
-        beneficiary: appState.latestAgentOffer.beneficiary,
-        origin: appState.latestAgentOffer.title,
+        beneficiary: escapeHTML(appState.latestAgentOffer.beneficiary),
+        origin: escapeHTML(appState.latestAgentOffer.title),
         items: appState.latestAgentOffer.items.map(i => ({
-          name: i.name,
+          name: escapeHTML(i.name),
           qty: i.qty,
           price: i.price,
-          supplier: i.supplier
+          supplier: escapeHTML(i.supplier)
         })),
         total: appState.latestAgentOffer.total,
         status: 'pending_supplier',
@@ -2189,9 +2174,10 @@
         latestAgentOffer: null
       };
       document.getElementById('agent-execution-log').innerHTML = '';
+      document.getElementById('agent-unified-offer').innerHTML = '';
       document.getElementById('agent-timer-badge').textContent = 'بانتظار التشغيل';
       document.getElementById('agent-timer-badge').className = 'text-[11px] px-3 py-1 rounded-full bg-white/[0.06] text-silver';
-      loadScenario('tourism');
+      document.getElementById('agent-request-input').value = '';
       switchSimTab('orchestrator');
       showToast('تمت إعادة ضبط المحاكي إلى الحالة الافتراضية', false);
     }
@@ -2204,7 +2190,6 @@
       initAiCoreCanvas();
       inspectTruckNode('cargo');
       selectAgentCard(1);
-      loadScenario('tourism');
       refreshAllSimulatorUI();
     });
   </script>

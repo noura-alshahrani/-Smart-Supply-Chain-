@@ -18,6 +18,17 @@
 
 ---
 
+### 🔐 تفعيل المحاكي الذكي (Gemini + Cloudflare Worker)
+يُرسل المتصفح نص الطلب إلى Cloudflare Worker؛ مفتاح Gemini يبقى سراً في إعدادات Worker ولا يوضع في ملفات الموقع:
+
+1. انشر `worker.js` كـ Cloudflare Worker.
+2. أضف `GEMINI_API_KEY` كـ **Secret** في إعدادات Worker. اختيارياً، اضبط `ALLOWED_ORIGINS` على نطاق الموقع المسموح (القيمة الافتراضية هي `https://noura-alshahrani.github.io`).
+3. استبدل `https://YOUR-CLOUDFLARE-WORKER.workers.dev` في `index.html` بعنوان Worker المنشور. لا تضف مفتاح Gemini إلى `index.html`.
+
+يستدعي Worker نموذج `gemini-2.5-flash` ويعيد JSON منظماً. الأسعار والتوفر في النتائج تقديرية وليست عروضاً مباشرة من الموردين.
+
+---
+
 ### 💡 عن المشروع وقصة التطوير
 منصة رقمية ذكية تربط **الجهات المستفيدة**، **الموردين**، و**شركات الشحن** في بيئة موحدة تضمن الشفافية وسرعة الإنجاز.
 
